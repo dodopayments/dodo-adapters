@@ -174,7 +174,7 @@ describe("createCheckoutSession (mocked SDK)", () => {
     });
   });
 
-  it("forwards request fields core does not model yet", async () => {
+  it("does not forward request fields core does not model", async () => {
     await createCheckoutSession(
       checkoutSessionPayloadSchema.parse({
         product_cart: [
@@ -187,14 +187,11 @@ describe("createCheckoutSession (mocked SDK)", () => {
       config,
     );
 
-    expect(checkoutSessionsCreate).toHaveBeenCalledWith(
-      expect.objectContaining({
-        product_cart: [expect.objectContaining({ future_item_field: "x" })],
-        future_top_level_field: { nested: true },
-        feature_flags: { future_flag: true },
-        customization: { future_option: "y" },
-      }),
-    );
+    const [params] = checkoutSessionsCreate.mock.calls[0];
+    expect(params).not.toHaveProperty("future_top_level_field");
+    expect(params.product_cart[0]).not.toHaveProperty("future_item_field");
+    expect(params.feature_flags).not.toHaveProperty("future_flag");
+    expect(params.customization).not.toHaveProperty("future_option");
   });
 
   it("rejects the deprecated sunbit payment method before calling the API", async () => {
