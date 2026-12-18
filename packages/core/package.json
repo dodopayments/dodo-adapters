@@ -1,6 +1,6 @@
 {
   "name": "@dodopayments/core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -35,7 +35,7 @@
     }
   },
   "dependencies": {
-    "dodopayments": "^2.66.0",
+    "dodopayments": "^2.67.0",
     "standardwebhooks": "^1.0.0"
   },
   "peerDependencies": {

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.1.0
+
+- Require `dodopayments` `^2.67.0` (spec synced to prod 1.128.8).
+- Typed handlers for `credit.auto_top_up.succeeded` (`onCreditAutoTopUpSucceeded`), `credit.auto_top_up.failed` (`onCreditAutoTopUpFailed`) and `checkout_session.blocked` (`onCheckoutSessionBlocked`), with `CreditAutoTopUpSchema` and `CheckoutSessionBlockedSchema`.
+
 ## [1.0.0] - 2026-12-18
 
 Core is now built on `dodopayments` `^2.66.0` (previously `^2.46.0`) and its webhook and checkout schemas match that SDK.
@@ -20,20 +25,21 @@ From 1.0.0, `@dodopayments/core` follows semantic versioning for its public entr
 
 - Webhook events from `dodopayments` 2.66, each with a payload schema, a `KNOWN_WEBHOOK_EVENT_TYPES` entry and a typed handler (W1):
 
-  | Event | Handler |
-  | --- | --- |
-  | `invoice.finalized` | `onInvoiceFinalized` |
-  | `invoice.sent` | `onInvoiceSent` |
-  | `invoice.paid` | `onInvoicePaid` |
-  | `invoice.payment_failed` | `onInvoicePaymentFailed` |
-  | `invoice.past_due` | `onInvoicePastDue` |
-  | `invoice.reopened` | `onInvoiceReopened` |
-  | `invoice.voided` | `onInvoiceVoided` |
-  | `invoice.marked_uncollectable` | `onInvoiceMarkedUncollectable` |
-  | `subscription.past_due` | `onSubscriptionPastDue` |
+  | Event                                  | Handler                               |
+  | -------------------------------------- | ------------------------------------- |
+  | `invoice.finalized`                    | `onInvoiceFinalized`                  |
+  | `invoice.sent`                         | `onInvoiceSent`                       |
+  | `invoice.paid`                         | `onInvoicePaid`                       |
+  | `invoice.payment_failed`               | `onInvoicePaymentFailed`              |
+  | `invoice.past_due`                     | `onInvoicePastDue`                    |
+  | `invoice.reopened`                     | `onInvoiceReopened`                   |
+  | `invoice.voided`                       | `onInvoiceVoided`                     |
+  | `invoice.marked_uncollectable`         | `onInvoiceMarkedUncollectable`        |
+  | `subscription.past_due`                | `onSubscriptionPastDue`               |
   | `subscription.payment_method_inactive` | `onSubscriptionPaymentMethodInactive` |
 
   Before 1.0.0 these events parsed as unknown events and only reached `onPayload`. New exports: `InvoiceSchema`, the `Invoice*PayloadSchema` / `SubscriptionPastDuePayloadSchema` / `SubscriptionPaymentMethodInactivePayloadSchema` schemas, and the `Invoice`, `InvoiceLine` and `KnownWebhookEventType` types.
+
 - `KNOWN_WEBHOOK_EVENT_TYPES`, `isKnownWebhookEventType()` and `WEBHOOK_EVENT_HANDLER_NAMES` (event type to handler name) are exported.
 - `verifyWebhookPayload` throws `WebhookSignatureError` for a bad signature and `WebhookPayloadError` for a correctly signed body that is not JSON or fails its schema, so callers can answer 401 and 400 respectively. Both extend `Error`, so existing `catch (e) { if (e instanceof Error) ... }` code is unaffected.
 - Entity fields from the SDK (W2), parsed with the SDK's types:
@@ -44,6 +50,7 @@ From 1.0.0, `@dodopayments/core` follows semantic versioning for its public entr
   - Payout: `payload_type`
 
   Fields the SDK marks required are optional in core, so a delivery that predates the field still parses.
+
 - Checkout session options (W3): `feature_flags.require_cardholder_name`, `require_tax_id`, `require_terms_acceptance`, `single_page`; `customization.checkout_variant` (`standard` | `express`), `payment_method_layout` (`accordion` | `tabs` | `null`), `show_inline_discount_input`, `show_non_express_payment_methods`; `product_cart[].addons[].min_quantity` / `max_quantity`; payment method types `splitit` and `stripe_link`.
 
 ### Changed

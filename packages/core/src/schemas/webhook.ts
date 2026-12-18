@@ -1,6 +1,8 @@
 import { z } from "zod/v3";
 import {
   AbandonedCheckoutSchema,
+  CheckoutSessionBlockedSchema,
+  CreditAutoTopUpSchema,
   CreditBalanceLowSchema,
   CreditLedgerEntrySchema,
   DisputeSchema,
@@ -292,6 +294,21 @@ export const CreditBalanceLowPayloadSchema: WebhookEventSchema<
   typeof CreditBalanceLowSchema
 > = webhookEvent("credit.balance_low", CreditBalanceLowSchema);
 
+export const CreditAutoTopUpSucceededPayloadSchema: WebhookEventSchema<
+  "credit.auto_top_up.succeeded",
+  typeof CreditAutoTopUpSchema
+> = webhookEvent("credit.auto_top_up.succeeded", CreditAutoTopUpSchema);
+
+export const CreditAutoTopUpFailedPayloadSchema: WebhookEventSchema<
+  "credit.auto_top_up.failed",
+  typeof CreditAutoTopUpSchema
+> = webhookEvent("credit.auto_top_up.failed", CreditAutoTopUpSchema);
+
+export const CheckoutSessionBlockedPayloadSchema: WebhookEventSchema<
+  "checkout_session.blocked",
+  typeof CheckoutSessionBlockedSchema
+> = webhookEvent("checkout_session.blocked", CheckoutSessionBlockedSchema);
+
 export const EntitlementGrantCreatedPayloadSchema: WebhookEventSchema<
   "entitlement_grant.created",
   typeof EntitlementGrantSchema
@@ -391,6 +408,9 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "credit.overage_reset",
   "credit.manual_adjustment",
   "credit.balance_low",
+  "credit.auto_top_up.succeeded",
+  "credit.auto_top_up.failed",
+  "checkout_session.blocked",
   "entitlement_grant.created",
   "entitlement_grant.delivered",
   "entitlement_grant.failed",
@@ -475,6 +495,9 @@ const KnownWebhookPayloadSchema: z.ZodDiscriminatedUnion<
     typeof CreditOverageResetPayloadSchema,
     typeof CreditManualAdjustmentPayloadSchema,
     typeof CreditBalanceLowPayloadSchema,
+    typeof CreditAutoTopUpSucceededPayloadSchema,
+    typeof CreditAutoTopUpFailedPayloadSchema,
+    typeof CheckoutSessionBlockedPayloadSchema,
     typeof EntitlementGrantCreatedPayloadSchema,
     typeof EntitlementGrantDeliveredPayloadSchema,
     typeof EntitlementGrantFailedPayloadSchema,
@@ -534,6 +557,9 @@ const KnownWebhookPayloadSchema: z.ZodDiscriminatedUnion<
   CreditOverageResetPayloadSchema,
   CreditManualAdjustmentPayloadSchema,
   CreditBalanceLowPayloadSchema,
+  CreditAutoTopUpSucceededPayloadSchema,
+  CreditAutoTopUpFailedPayloadSchema,
+  CheckoutSessionBlockedPayloadSchema,
   EntitlementGrantCreatedPayloadSchema,
   EntitlementGrantDeliveredPayloadSchema,
   EntitlementGrantFailedPayloadSchema,
@@ -801,6 +827,21 @@ export type WebhookEventHandlers<TContext = void> = {
     z.infer<typeof CreditBalanceLowPayloadSchema>
   >;
 
+  onCreditAutoTopUpSucceeded?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CreditAutoTopUpSucceededPayloadSchema>
+  >;
+
+  onCreditAutoTopUpFailed?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CreditAutoTopUpFailedPayloadSchema>
+  >;
+
+  onCheckoutSessionBlocked?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CheckoutSessionBlockedPayloadSchema>
+  >;
+
   onEntitlementGrantCreated?: HandlerWithContext<
     TContext,
     z.infer<typeof EntitlementGrantCreatedPayloadSchema>
@@ -901,6 +942,9 @@ export const WEBHOOK_EVENT_HANDLER_NAMES = {
   "credit.overage_reset": "onCreditOverageReset",
   "credit.manual_adjustment": "onCreditManualAdjustment",
   "credit.balance_low": "onCreditBalanceLow",
+  "credit.auto_top_up.succeeded": "onCreditAutoTopUpSucceeded",
+  "credit.auto_top_up.failed": "onCreditAutoTopUpFailed",
+  "checkout_session.blocked": "onCheckoutSessionBlocked",
   "entitlement_grant.created": "onEntitlementGrantCreated",
   "entitlement_grant.delivered": "onEntitlementGrantDelivered",
   "entitlement_grant.failed": "onEntitlementGrantFailed",

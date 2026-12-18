@@ -537,6 +537,30 @@ export const CreditBalanceLowSchema = looseObject({
   threshold_percent: z.number(),
 });
 
+export const CreditAutoTopUpSchema = looseObject({
+  payload_type: z.literal("CreditAutoTopUp"),
+  brand_id: z.string(),
+  credit_entitlement_id: z.string(),
+  credit_entitlement_name: z.string(),
+  customer_id: z.string(),
+  subscription_id: z.string(),
+  // Charged amount in minor units of `currency`.
+  amount: z.number().nullable().optional(),
+  // Credits of the refill; null when no charge was written.
+  credits: z.string().nullable().optional(),
+  currency: z.string().nullable().optional(),
+  failure_reason: z.string().nullable().optional(),
+  invoice_id: z.string().nullable().optional(),
+  payment_id: z.string().nullable().optional(),
+});
+
+export const CheckoutSessionBlockedSchema = looseObject({
+  payload_type: z.literal("CheckoutSessionBlocked"),
+  checkout_session_id: z.string(),
+  message: z.string(),
+  domain: z.string().nullable().optional(),
+});
+
 export const AbandonedCheckoutSchema = looseObject({
   payload_type: z.literal("AbandonedCheckout"),
   abandoned_at: isoDate(),
@@ -812,6 +836,10 @@ export type Dispute = z.infer<typeof DisputeSchema>;
 export type LicenseKey = z.infer<typeof LicenseKeySchema>;
 export type CreditLedgerEntry = z.infer<typeof CreditLedgerEntrySchema>;
 export type CreditBalanceLow = z.infer<typeof CreditBalanceLowSchema>;
+export type CreditAutoTopUp = z.infer<typeof CreditAutoTopUpSchema>;
+export type CheckoutSessionBlocked = z.infer<
+  typeof CheckoutSessionBlockedSchema
+>;
 export type AbandonedCheckout = z.infer<typeof AbandonedCheckoutSchema>;
 export type DunningAttempt = z.infer<typeof DunningAttemptSchema>;
 export type EntitlementGrant = z.infer<typeof EntitlementGrantSchema>;
