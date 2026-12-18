@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@dodo/typescript-config": "*",
-    "rimraf": "^5.0.0"
+    "rimraf": "^6.1.5"
   },
   "peerDependencies": {
     "better-auth": "^1.7.7",
