@@ -19,7 +19,8 @@ npm install @dodopayments/nextjs     # Next.js
 npm install @dodopayments/express    # Express
 npm install @dodopayments/fastify    # Fastify
 npm install @dodopayments/hono       # Hono
-npm install @dodopayments/remix      # Remix
+npm install @dodopayments/react-router # React Router 7
+npm install @dodopayments/remix      # Remix 2 (maintenance-only)
 npm install @dodopayments/sveltekit  # SvelteKit
 npm install @dodopayments/astro      # Astro
 npm install @dodopayments/tanstack   # TanStack
@@ -57,7 +58,8 @@ export const POST = Webhooks({
 | Express    | `@dodopayments/express`    | ✅     |
 | Fastify    | `@dodopayments/fastify`    | ✅     |
 | Hono       | `@dodopayments/hono`       | ✅     |
-| Remix      | `@dodopayments/remix`      | ✅     |
+| React Router 7 | `@dodopayments/react-router` | ✅ |
+| Remix 2    | `@dodopayments/remix`      | 🛠️ Maintenance-only |
 | SvelteKit  | `@dodopayments/sveltekit`  | ✅     |
 | Astro      | `@dodopayments/astro`      | ✅     |
 | TanStack   | `@dodopayments/tanstack`   | ✅     |
@@ -83,7 +85,8 @@ packages/
 ├── express/               # Express middleware
 ├── fastify/               # Fastify plugin
 ├── hono/                  # Hono adapter
-├── remix/                 # Remix action/loader support
+├── react-router/          # React Router 7 loader/action support
+├── remix/                 # Remix 2 action/loader support (maintenance-only)
 ├── sveltekit/             # SvelteKit hooks
 ├── astro/                 # Astro endpoints
 ├── tanstack/              # TanStack Start adapter
