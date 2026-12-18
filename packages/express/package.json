@@ -1,6 +1,6 @@
 {
   "name": "@dodopayments/express",
-  "version": "0.2.12",
+  "version": "0.3.0",
   "publishConfig": {
     "access": "public"
   },
@@ -18,7 +18,7 @@
     }
   },
   "dependencies": {
-    "@dodopayments/core": "^0.3.16",
+    "@dodopayments/core": "^1.0.0",
     "express": "^5.1.0"
   },
   "keywords": [
@@ -42,7 +42,8 @@
     "@types/express": "^5.0.3",
     "rimraf": "^5.0.0",
     "rollup": "^4.0.0",
-    "rollup-plugin-dts": "^6.1.0"
+    "rollup-plugin-dts": "^6.1.0",
+    "standardwebhooks": "^1.0.0"
   },
   "type": "module",
   "files": [

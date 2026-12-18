@@ -1,6 +1,6 @@
 {
   "name": "@dodopayments/nextjs",
-  "version": "0.3.10",
+  "version": "0.4.0",
   "publishConfig": {
     "access": "public"
   },
@@ -17,7 +17,7 @@
     }
   },
   "dependencies": {
-    "@dodopayments/core": "^0.3.16"
+    "@dodopayments/core": "^1.0.0"
   },
   "keywords": [
     "payments",
@@ -39,7 +39,8 @@
     "@rollup/plugin-typescript": "^11.0.0",
     "rimraf": "^5.0.0",
     "rollup": "^4.0.0",
-    "rollup-plugin-dts": "^6.1.0"
+    "rollup-plugin-dts": "^6.1.0",
+    "standardwebhooks": "^1.0.0"
   },
   "peerDependencies": {
     "next": "^16.3.5",

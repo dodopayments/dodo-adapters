@@ -1,5 +1,9 @@
 import type { DodoPaymentsOptions } from "../types";
-import { APIError, createAuthEndpoint, getSessionFromCtx } from "better-auth/api";
+import {
+  APIError,
+  createAuthEndpoint,
+  getSessionFromCtx,
+} from "better-auth/api";
 import { z } from "zod/v3";
 import type { CreateCheckoutResponse, Product } from "../types";
 import {
@@ -72,15 +76,19 @@ export const checkout =
             });
           }
 
+          // `slug` and `referenceId` are plugin-only inputs; the body schema
+          // passes unknown keys through, so keep them out of the API payload.
+          const { slug: _slug, referenceId, ...checkoutBody } = ctx.body;
+
           try {
             const checkoutUrl = await buildCheckoutUrl({
               body: {
-                ...ctx.body,
+                ...checkoutBody,
                 product_id: dodoPaymentsProductId,
                 customer: {
                   email: session?.user.email,
                   name: session?.user.name,
-                  ...ctx.body.customer,
+                  ...checkoutBody.customer,
                 },
                 product_cart: dodoPaymentsProductId
                   ? [
@@ -90,12 +98,12 @@ export const checkout =
                       },
                     ]
                   : undefined,
-                metadata: ctx.body.referenceId
+                metadata: referenceId
                   ? {
-                      referenceId: ctx.body.referenceId,
-                      ...ctx.body.metadata,
+                      referenceId,
+                      ...checkoutBody.metadata,
                     }
-                  : ctx.body.metadata,
+                  : checkoutBody.metadata,
               },
               bearerToken: options.client.bearerToken,
               environment: options.client.baseURL.includes("test")
@@ -184,23 +192,27 @@ export const checkout =
             });
           }
 
+          // `slug` and `referenceId` are plugin-only inputs; the session schema
+          // passes unknown keys through, so keep them out of the API payload.
+          const { slug: _slug, referenceId, ...sessionBody } = ctx.body;
+
           try {
             const checkoutUrl = await buildCheckoutUrl({
               sessionPayload: {
-                ...ctx.body,
+                ...sessionBody,
                 product_cart,
                 customer: session?.user.email
                   ? {
                       email: session?.user.email,
                       name: session?.user.name,
                     }
-                  : ctx.body.customer,
-                metadata: ctx.body.referenceId
+                  : sessionBody.customer,
+                metadata: referenceId
                   ? {
-                      referenceId: ctx.body.referenceId,
-                      ...ctx.body.metadata,
+                      referenceId,
+                      ...sessionBody.metadata,
                     }
-                  : ctx.body.metadata,
+                  : sessionBody.metadata,
                 return_url: checkoutOptions.successUrl
                   ? new URL(
                       checkoutOptions.successUrl,
