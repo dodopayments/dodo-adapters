@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "paths": {
+      "@sveltejs/kit": ["../../node_modules/sveltekit-v2"]
+    }
+  }
+}

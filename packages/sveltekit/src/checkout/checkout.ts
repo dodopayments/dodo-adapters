@@ -1,5 +1,5 @@
-import { error, type RequestHandler } from "@sveltejs/kit";
-import type { RequestEvent } from "@sveltejs/kit";
+import type { RequestEvent, RequestHandler } from "@sveltejs/kit";
+import { textResponse } from "../http";
 import {
   buildCheckoutUrl,
   type CheckoutHandlerConfig,
@@ -14,7 +14,7 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
     const queryParams = Object.fromEntries(searchParams);
 
     if (!queryParams.productId) {
-      throw error(400, "Please provide productId query parameter");
+      return textResponse(400, "Please provide productId query parameter");
     }
 
     const {
@@ -25,27 +25,30 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
 
     if (!success) {
       if (zodError.errors.some((e: any) => e.path.toString() === "productId")) {
-        throw error(400, "Please provide productId query parameter");
+        return textResponse(400, "Please provide productId query parameter");
       }
-      throw error(400, `Invalid query parameters.\n ${zodError.message}`);
+      return textResponse(
+        400,
+        `Invalid query parameters.\n ${zodError.message}`,
+      );
     }
 
     let urlStr = "";
     try {
       urlStr = await buildCheckoutUrl({ queryParams: data, ...config });
     } catch (err: any) {
-      throw error(400, err.message);
+      return textResponse(400, err.message);
     }
 
     return Response.json({ checkout_url: urlStr });
   };
 
   const postHandler: RequestHandler = async (event: RequestEvent) => {
-    let body: any;
+    let body: unknown;
     try {
       body = await event.request.json();
     } catch (e) {
-      throw error(400, "Invalid JSON body");
+      return textResponse(400, "Invalid JSON body");
     }
 
     if (config.type === "dynamic") {
@@ -57,7 +60,7 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
       } = dynamicCheckoutBodySchema.safeParse(body);
 
       if (!success) {
-        throw error(400, `Invalid request body.\n ${zodError.message}`);
+        return textResponse(400, `Invalid request body.\n ${zodError.message}`);
       }
 
       let urlStr = "";
@@ -68,7 +71,7 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
           type: "dynamic",
         });
       } catch (err: any) {
-        throw error(400, err.message);
+        return textResponse(400, err.message);
       }
 
       return Response.json({ checkout_url: urlStr });
@@ -81,7 +84,7 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
       } = checkoutSessionPayloadSchema.safeParse(body);
 
       if (!success) {
-        throw error(
+        return textResponse(
           400,
           `Invalid checkout session payload.\n ${zodError.message}`,
         );
@@ -95,7 +98,7 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
           type: "session",
         });
       } catch (err: any) {
-        throw error(400, err.message);
+        return textResponse(400, err.message);
       }
 
       return Response.json({ checkout_url: urlStr });
