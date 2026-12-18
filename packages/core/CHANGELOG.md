@@ -49,7 +49,7 @@ From 1.0.0, `@dodopayments/core` follows semantic versioning for its public entr
 ### Changed
 
 - Every webhook entity schema and event envelope is `.passthrough()`: fields the API adds after this release reach handlers instead of being stripped (W2). Inferred types gain an index signature (`[k: string]: unknown`).
-- `checkoutSessionPayloadSchema`, its `customization`, `feature_flags` and `product_cart` item schemas are `.passthrough()`, so request fields core does not model yet are forwarded to the API instead of being dropped (W3). `.extend()` keeps working.
+- `checkoutSessionPayloadSchema` models every `CheckoutSessionCreateParams` field of SDK 2.66 (pinned by `sdk-parity.test.ts`). Request schemas keep stripping unknown keys, so browser-supplied extras are never forwarded to the API (W3).
 - `createCheckoutSession` builds a typed `DodoPayments.CheckoutSessionCreateParams` instead of casting the payload to `any`.
 - `subscriptionStatusSchema` accepts `past_due`, `DunningAttempt.trigger_state` accepts `past_due`, and `discountTypeSchema` accepts `flat`. Before, webhooks carrying these values failed validation with a 400.
 - Payment and subscription `billing.city`, `state`, `street` and `zipcode` are optional as well as nullable, matching the SDK.

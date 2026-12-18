@@ -208,8 +208,8 @@ describe("createCheckoutSession (mocked SDK)", () => {
   });
 });
 
-describe("checkoutSessionPayloadSchema passthrough", () => {
-  it("keeps unknown keys on the payload, cart items, feature flags and customization", () => {
+describe("checkoutSessionPayloadSchema unknown keys", () => {
+  it("strips unknown keys from the payload, cart items, feature flags and customization", () => {
     const parsed = checkoutSessionPayloadSchema.parse({
       product_cart: [{ product_id: "p", quantity: 1, extra_item: 1 }],
       extra_top: 2,
@@ -217,12 +217,10 @@ describe("checkoutSessionPayloadSchema passthrough", () => {
       customization: { extra_custom: "c" },
     });
 
-    expect(parsed).toMatchObject({
-      extra_top: 2,
-      product_cart: [{ extra_item: 1 }],
-      feature_flags: { extra_flag: true },
-      customization: { extra_custom: "c" },
-    });
+    expect(parsed).not.toHaveProperty("extra_top");
+    expect(parsed.product_cart[0]).not.toHaveProperty("extra_item");
+    expect(parsed.feature_flags).not.toHaveProperty("extra_flag");
+    expect(parsed.customization).not.toHaveProperty("extra_custom");
   });
 
   it("validates addon quantity bounds as nullable non-negative integers", () => {
