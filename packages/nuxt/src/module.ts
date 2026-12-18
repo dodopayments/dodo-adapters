@@ -11,6 +11,9 @@ export default defineNuxtModule<ModuleOptions>({
   meta: {
     name: "@dodopayments/nuxt",
     configKey: "dodopayments",
+    compatibility: {
+      nuxt: "^3.13.1 || ^4.0.0",
+    },
   },
   // Default configuration options of the Nuxt module
   defaults: {},

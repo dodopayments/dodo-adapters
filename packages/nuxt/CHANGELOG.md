@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Added
+
+- Supports Nuxt 4. The `nuxt` peer dependency range is now `^3.13.1 || ^4` (previously `^3.13.1`), and `vue-router` is now `^4.5.1 || ^5` (previously `^4.5.1`), because Nuxt 4.4 and later ship with vue-router 5. Nuxt 3 apps keep working unchanged.
+- The module declares `compatibility: { nuxt: "^3.13.1 || ^4.0.0" }`, so Nuxt warns when the module is installed in an unsupported version.
+- Tests for the checkout, customer portal and webhook handlers, mounted on an h3 v1 app (the server layer that both Nuxt 3 and Nuxt 4 use through Nitro 2). Webhook tests sign requests with `standardwebhooks` and check that a valid signature returns 200, a bad or missing signature returns 401, and an unknown event type returns 200.
+- The playground now targets Nuxt 4 and uses the Nuxt 4 `app/` directory layout. Its API routes use the handlers through the module's server auto-imports, as the README shows, and `npm test` builds it and checks the routes of the production server.
+
+### Changed
+
+- The webhook handler reads the `webhook-id`, `webhook-timestamp` and `webhook-signature` headers with h3's `getHeader` instead of copying every header from `event.node.req`. Signature verification only uses those three headers, so behaviour is unchanged.
+- Module type declarations are generated against Nuxt 4.7.1 (previously 3.21.11).
+
+### Notes on Nuxt 4
+
+- Nuxt 4 still builds the server with Nitro 2 and h3 v1 by default, so the server handlers need no changes. The h3 APIs they use (`getQuery`, `readBody`, `readRawBody`, `getHeader`, `sendRedirect`, `createError`, `send`, `setResponseStatus`) are unchanged.
+- `addServerImportsDir`, which the module uses to auto-import the handlers, works the same in Nuxt 4.
+
 ## [0.2.12] - 2026-10-26
 
 ### Changed
