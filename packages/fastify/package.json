@@ -1,6 +1,6 @@
 {
   "name": "@dodopayments/fastify",
-  "version": "0.2.11",
+  "version": "0.3.0",
   "publishConfig": {
     "access": "public"
   },
@@ -17,7 +17,7 @@
     }
   },
   "dependencies": {
-    "@dodopayments/core": "^0.3.16"
+    "@dodopayments/core": "^1.0.0"
   },
   "keywords": [
     "payments",

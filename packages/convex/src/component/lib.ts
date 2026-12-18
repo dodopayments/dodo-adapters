@@ -37,6 +37,8 @@ const checkoutSessionPayloadValidator = v.object({
           v.object({
             addon_id: v.string(),
             quantity: v.number(),
+            max_quantity: v.optional(v.number()),
+            min_quantity: v.optional(v.number()),
           }),
         ),
       ),
@@ -118,7 +120,15 @@ const checkoutSessionPayloadValidator = v.object({
   tax_id: v.optional(v.string()),
   customization: v.optional(
     v.object({
+      checkout_variant: v.optional(
+        v.union(v.literal("standard"), v.literal("express")),
+      ),
       force_language: v.optional(v.string()),
+      payment_method_layout: v.optional(
+        v.union(v.literal("accordion"), v.literal("tabs")),
+      ),
+      show_inline_discount_input: v.optional(v.boolean()),
+      show_non_express_payment_methods: v.optional(v.boolean()),
       show_on_demand_tag: v.optional(v.boolean()),
       show_order_details: v.optional(v.boolean()),
       theme: v.optional(v.string()),
@@ -154,7 +164,11 @@ const checkoutSessionPayloadValidator = v.object({
       allow_tax_id: v.optional(v.boolean()),
       always_create_new_customer: v.optional(v.boolean()),
       redirect_immediately: v.optional(v.boolean()),
+      require_cardholder_name: v.optional(v.boolean()),
       require_phone_number: v.optional(v.boolean()),
+      require_tax_id: v.optional(v.boolean()),
+      require_terms_acceptance: v.optional(v.boolean()),
+      single_page: v.optional(v.boolean()),
     }),
   ),
   subscription_data: v.optional(
