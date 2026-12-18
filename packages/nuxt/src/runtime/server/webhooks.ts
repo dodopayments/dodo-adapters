@@ -6,7 +6,14 @@ import {
   type WebhookHandlerConfig,
   handleWebhookPayload,
 } from "@dodopayments/core/webhook";
-import { readRawBody, H3Event, createError, send, setResponseStatus } from "h3";
+import {
+  readRawBody,
+  H3Event,
+  createError,
+  getHeader,
+  send,
+  setResponseStatus,
+} from "h3";
 import { WebhookPayloadSchema } from "@dodopayments/core/schemas";
 
 export function Webhooks(config: WebhookHandlerConfig) {
@@ -20,13 +27,13 @@ export function Webhooks(config: WebhookHandlerConfig) {
       });
     }
 
-    // Normalize headers
-    const headers = Object.fromEntries(
-      Object.entries(event.node.req.headers).map(([key, val]) => [
-        key,
-        Array.isArray(val) ? val.join(",") : (val ?? ""),
-      ]),
-    );
+    // standardwebhooks only verifies these three headers. Reading them with
+    // getHeader avoids depending on event.node (the Node.js request).
+    const headers = {
+      "webhook-id": getHeader(event, "webhook-id") ?? "",
+      "webhook-timestamp": getHeader(event, "webhook-timestamp") ?? "",
+      "webhook-signature": getHeader(event, "webhook-signature") ?? "",
+    };
 
     // Read raw body
     const rawBody = await readRawBody(event);
