@@ -36,7 +36,7 @@ export const Checkout = (config: CheckoutHandlerConfig) => {
   };
 
   const postHandler = async (c: Context) => {
-    let body: any;
+    let body: unknown;
     try {
       body = await c.req.json();
     } catch (e) {

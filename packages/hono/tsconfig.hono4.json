@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "paths": {
+      "hono": ["../../node_modules/hono-v4"]
+    }
+  }
+}
