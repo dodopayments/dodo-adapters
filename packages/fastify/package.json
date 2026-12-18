@@ -40,7 +40,8 @@
     "fastify": "^5.4.0",
     "rimraf": "^5.0.0",
     "rollup": "^4.0.0",
-    "rollup-plugin-dts": "^6.1.0"
+    "rollup-plugin-dts": "^6.1.0",
+    "standardwebhooks": "^1.0.0"
   },
   "peerDependencies": {
     "fastify": "^5.4.0",
