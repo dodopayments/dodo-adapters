@@ -14,20 +14,25 @@ updates:
       - "dependencies"
     open-pull-requests-limit: 5
 
-  # npm version updates for the Dodo Payments SDK only. "increase" raises the
-  # range floor in package.json (not only the lockfile), so the published
-  # packages require the SDK version they were tested against.
-  # `target-branch` is set on purpose: with it, the options in this entry
-  # (`allow`, `versioning-strategy`) apply to version updates only, so npm
-  # security updates for every other package keep working as before.
+  # npm version updates. "increase" raises the range floor in package.json, not
+  # only the lockfile, so the published packages require the versions they were
+  # tested against (in particular the `dodopayments` SDK in @dodopayments/core).
+  # There is no `allow` list on purpose: `allow` also filters security updates,
+  # and a narrow list would stop the transitive security PRs this repo relies on
+  # (dependabot/dependabot-core#6380). Minor and patch bumps are grouped into one
+  # weekly PR, like the github-actions entry; majors stay separate PRs.
   - package-ecosystem: "npm"
     directory: "/"
-    target-branch: "main"
     schedule:
       interval: "weekly"
     versioning-strategy: increase
-    allow:
-      - dependency-name: "dodopayments"
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     labels:
       - "dependencies"
     open-pull-requests-limit: 5
