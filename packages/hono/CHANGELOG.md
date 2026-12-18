@@ -1,8 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-## [0.3.0] - Unreleased
+## 0.4.0
 
 ### Added
 
@@ -17,6 +15,12 @@ All notable changes to this project will be documented in this file.
 
 - None of the Hono 5 breaking changes affect the APIs these handlers use (`c.req.query()`, `c.req.header()`, `c.req.text()`, `c.req.json()`, `c.text()`, `c.json()`, `c.redirect()`). `c.redirect()` still defaults to 302, so the customer portal handler responds the same way on both majors.
 - Hono 5 is ESM-only and requires Node.js 22.12 or later. Those requirements come from Hono itself; this package's own build (ESM and CommonJS) is unchanged and only imports types from `hono`.
+
+## 0.3.0
+
+- Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.
+
+All notable changes to this project will be documented in this file.
 
 ## [0.2.11] - 2026-10-26
 
