@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+
+- Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.
+- Raise the `better-auth` peer floor to `^1.7.7` (CVE-2026-114607).
+
 All notable changes to this project will be documented in this file.
 
 ## [1.6.7] - 2026-10-26
