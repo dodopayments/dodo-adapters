@@ -22,6 +22,8 @@ import {
   KNOWN_WEBHOOK_EVENT_TYPES,
   WEBHOOK_EVENT_HANDLER_NAMES,
   type AbandonedCheckoutSchema,
+  type CheckoutSessionBlockedSchema,
+  type CreditAutoTopUpSchema,
   type CreditBalanceLowSchema,
   type CreditLedgerEntrySchema,
   type DisputeSchema,
@@ -95,6 +97,14 @@ export type EntitiesParse = Expect<
         typeof CreditBalanceLowSchema
       >,
       ParsesAs<
+        DodoPayments.WebhookPayload.CreditAutoTopUp,
+        typeof CreditAutoTopUpSchema
+      >,
+      ParsesAs<
+        DodoPayments.WebhookPayload.CheckoutSessionBlocked,
+        typeof CheckoutSessionBlockedSchema
+      >,
+      ParsesAs<
         DodoPayments.WebhookPayload.AbandonedCheckout,
         typeof AbandonedCheckoutSchema
       >,
@@ -108,7 +118,22 @@ export type EntitiesParse = Expect<
       >,
       ParsesAs<DodoPayments.WebhookPayload.Invoice, typeof InvoiceSchema>,
     ],
-    [true, true, true, true, true, true, true, true, true, true, true, true]
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]
   >
 >;
 
@@ -123,6 +148,8 @@ export type EveryEntityCovered = Expect<
     | "LicenseKey"
     | "Payout"
     | "CreditLedgerEntry"
+    | "CreditAutoTopUp"
+    | "CheckoutSessionBlocked"
     | "CreditBalanceLow"
     | "AbandonedCheckout"
     | "DunningAttempt"
