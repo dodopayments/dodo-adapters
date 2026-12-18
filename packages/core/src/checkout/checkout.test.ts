@@ -1,6 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { checkoutSessionPayloadSchema } from "./checkout";
+import {
+  checkoutSessionPayloadSchema,
+  createCheckoutSession,
+} from "./checkout";
+
+const minimalPayload = {
+  product_cart: [{ product_id: "prod_123", quantity: 1 }],
+};
 
 describe("checkoutSessionPayloadSchema", () => {
   const minimal = { product_cart: [{ product_id: "prod_123", quantity: 1 }] };
@@ -75,5 +82,171 @@ describe("checkoutSessionPayloadSchema", () => {
         feature_flags: null,
       }).success,
     ).toBe(false);
+  });
+});
+
+const { checkoutSessionsCreate } = vi.hoisted(() => ({
+  checkoutSessionsCreate: vi.fn(async (_params: unknown) => ({
+    session_id: "cks_1",
+    checkout_url: "https://test.checkout.dodopayments.com/session/cks_1",
+  })),
+}));
+
+vi.mock("dodopayments", () => ({
+  default: class {
+    checkoutSessions = { create: checkoutSessionsCreate };
+  },
+}));
+
+describe("createCheckoutSession (mocked SDK)", () => {
+  const config = { bearerToken: "test_key", environment: "test_mode" as const };
+
+  beforeEach(() => {
+    checkoutSessionsCreate.mockClear();
+  });
+
+  it("forwards the checkout options added in core 1.0.0 to checkoutSessions.create", async () => {
+    await createCheckoutSession(
+      {
+        product_cart: [
+          {
+            product_id: "prod_1",
+            quantity: 1,
+            addons: [
+              {
+                addon_id: "addon_1",
+                quantity: 2,
+                min_quantity: 1,
+                max_quantity: 5,
+              },
+            ],
+          },
+        ],
+        allowed_payment_method_types: ["splitit", "stripe_link", "credit"],
+        billing_address: { country: "US" },
+        billing_currency: "USD",
+        feature_flags: {
+          require_cardholder_name: true,
+          require_tax_id: true,
+          require_terms_acceptance: true,
+          single_page: true,
+        },
+        customization: {
+          checkout_variant: "express",
+          payment_method_layout: "tabs",
+          show_inline_discount_input: true,
+          show_non_express_payment_methods: false,
+        },
+      },
+      config,
+    );
+
+    expect(checkoutSessionsCreate).toHaveBeenCalledExactlyOnceWith({
+      product_cart: [
+        {
+          product_id: "prod_1",
+          quantity: 1,
+          addons: [
+            {
+              addon_id: "addon_1",
+              quantity: 2,
+              min_quantity: 1,
+              max_quantity: 5,
+            },
+          ],
+        },
+      ],
+      allowed_payment_method_types: ["splitit", "stripe_link", "credit"],
+      billing_address: { country: "US" },
+      billing_currency: "USD",
+      feature_flags: {
+        require_cardholder_name: true,
+        require_tax_id: true,
+        require_terms_acceptance: true,
+        single_page: true,
+      },
+      customization: {
+        checkout_variant: "express",
+        payment_method_layout: "tabs",
+        show_inline_discount_input: true,
+        show_non_express_payment_methods: false,
+      },
+    });
+  });
+
+  it("forwards request fields core does not model yet", async () => {
+    await createCheckoutSession(
+      checkoutSessionPayloadSchema.parse({
+        product_cart: [
+          { product_id: "prod_1", quantity: 1, future_item_field: "x" },
+        ],
+        future_top_level_field: { nested: true },
+        feature_flags: { future_flag: true },
+        customization: { future_option: "y" },
+      }),
+      config,
+    );
+
+    expect(checkoutSessionsCreate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        product_cart: [expect.objectContaining({ future_item_field: "x" })],
+        future_top_level_field: { nested: true },
+        feature_flags: { future_flag: true },
+        customization: { future_option: "y" },
+      }),
+    );
+  });
+
+  it("rejects the deprecated sunbit payment method before calling the API", async () => {
+    await expect(
+      createCheckoutSession(
+        { ...minimalPayload, allowed_payment_method_types: ["sunbit"] },
+        config,
+      ),
+    ).rejects.toThrow(/sunbit/);
+    expect(checkoutSessionsCreate).not.toHaveBeenCalled();
+  });
+});
+
+describe("checkoutSessionPayloadSchema passthrough", () => {
+  it("keeps unknown keys on the payload, cart items, feature flags and customization", () => {
+    const parsed = checkoutSessionPayloadSchema.parse({
+      product_cart: [{ product_id: "p", quantity: 1, extra_item: 1 }],
+      extra_top: 2,
+      feature_flags: { extra_flag: true },
+      customization: { extra_custom: "c" },
+    });
+
+    expect(parsed).toMatchObject({
+      extra_top: 2,
+      product_cart: [{ extra_item: 1 }],
+      feature_flags: { extra_flag: true },
+      customization: { extra_custom: "c" },
+    });
+  });
+
+  it("validates addon quantity bounds as nullable non-negative integers", () => {
+    const withBounds = (min: unknown, max: unknown) =>
+      checkoutSessionPayloadSchema.safeParse({
+        product_cart: [
+          {
+            product_id: "p",
+            quantity: 1,
+            addons: [
+              {
+                addon_id: "a",
+                quantity: 1,
+                min_quantity: min,
+                max_quantity: max,
+              },
+            ],
+          },
+        ],
+      }).success;
+
+    expect(withBounds(0, 10)).toBe(true);
+    expect(withBounds(null, null)).toBe(true);
+    expect(withBounds(1.5, 10)).toBe(false);
+    expect(withBounds(-1, 10)).toBe(false);
   });
 });
