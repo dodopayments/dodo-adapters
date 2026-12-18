@@ -42,9 +42,9 @@
     "dodopayments": "^2.46.0",
     "react-router": "^7.18.7",
     "rimraf": "^5.0.0",
-    "rollup": "^4.0.0",
-    "rollup-plugin-dts": "^6.1.0",
-    "standardwebhooks": "^1.0.0",
+    "rollup": "^4.71.1",
+    "rollup-plugin-dts": "^6.5.1",
+    "standardwebhooks": "^1.4.2",
     "vitest": "^4.1.12"
   },
   "peerDependencies": {
