@@ -1,6 +1,5 @@
-import { defineEventHandler } from "h3";
-import { checkoutHandler } from "../../../../src/runtime/server/checkout";
-
+// defineEventHandler, useRuntimeConfig and the Dodo Payments handlers are
+// auto-imported: the module registers its runtime/server directory.
 export default defineEventHandler((event) => {
   const {
     private: { bearerToken, environment },

@@ -1,6 +1,5 @@
-import { defineEventHandler } from "h3";
-import { Webhooks } from "../../../../src/runtime/server/webhooks";
-
+// defineEventHandler, useRuntimeConfig and the Dodo Payments handlers are
+// auto-imported: the module registers its runtime/server directory.
 export default defineEventHandler((event) => {
   const {
     private: { webhookKey },
