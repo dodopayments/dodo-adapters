@@ -1,8 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-## Unreleased
+## 0.4.0
 
 ### Added
 
@@ -20,6 +18,12 @@ All notable changes to this project will be documented in this file.
 
 - Nuxt 4 still builds the server with Nitro 2 and h3 v1 by default, so the server handlers need no changes. The h3 APIs they use (`getQuery`, `readBody`, `readRawBody`, `getHeader`, `sendRedirect`, `createError`, `send`, `setResponseStatus`) are unchanged.
 - `addServerImportsDir`, which the module uses to auto-import the handlers, works the same in Nuxt 4.
+
+## 0.3.0
+
+- Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.
+
+All notable changes to this project will be documented in this file.
 
 ## [0.2.12] - 2026-10-26
 

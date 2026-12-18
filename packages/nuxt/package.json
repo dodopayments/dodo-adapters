@@ -1,6 +1,6 @@
 {
   "name": "@dodopayments/nuxt",
-  "version": "0.2.12",
+  "version": "0.4.0",
   "description": "Dodo Payments Nuxt integration",
   "type": "module",
   "publishConfig": {
@@ -23,8 +23,9 @@
     "check-types": "tsc --noEmit -p tsconfig.test.json"
   },
   "dependencies": {
-    "@dodopayments/core": "^0.3.16",
-    "@nuxt/module-builder": "^1.0.1"
+    "@dodopayments/core": "^1.0.0",
+    "@nuxt/module-builder": "^1.0.1",
+    "standardwebhooks": "^1.0.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^25.0.0",

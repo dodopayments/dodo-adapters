@@ -146,6 +146,10 @@ export const checkoutSessionProductCartItemSchema = z.object({
       z.object({
         addon_id: z.string(),
         quantity: z.number().int().nonnegative(),
+        // Bounds the customer can adjust the addon quantity within at
+        // checkout (requires `feature_flags.allow_editing_addons`).
+        max_quantity: z.number().int().nonnegative().nullable().optional(),
+        min_quantity: z.number().int().nonnegative().nullable().optional(),
       }),
     )
     .nullable()
@@ -275,6 +279,11 @@ export const paymentMethodTypeSchema = z.enum([
   "sepa",
   "sepa_bank_transfer",
   "sofort",
+  /**
+   * @deprecated Not in the API's payment method types (dodopayments 2.66).
+   * Kept so existing code still compiles; `createCheckoutSession` rejects it
+   * with a descriptive error instead of an opaque API validation error.
+   */
   "sunbit",
   "swish",
   "touch_n_go",
@@ -304,6 +313,8 @@ export const paymentMethodTypeSchema = z.enum([
   "naver_pay",
   "payco",
   "satispay",
+  "splitit",
+  "stripe_link",
 ]);
 
 // Color configuration for a single theme mode. All color fields accept
@@ -348,7 +359,13 @@ export const checkoutSessionThemeConfigSchema = z.object({
 // Customization options schema
 export const checkoutSessionCustomizationSchema = z
   .object({
+    // `express` shows only the express wallets (Apple Pay, Google Pay, ...).
+    checkout_variant: z.enum(["standard", "express"]).optional(),
     force_language: z.string().nullable().optional(),
+    payment_method_layout: z.enum(["accordion", "tabs"]).nullable().optional(),
+    show_inline_discount_input: z.boolean().optional(),
+    // Only applies to the `express` variant.
+    show_non_express_payment_methods: z.boolean().optional(),
     show_on_demand_tag: z.boolean().optional(),
     show_order_details: z.boolean().optional(),
     theme: z.enum(["dark", "light", "system"]).nullable().optional(),
@@ -375,7 +392,11 @@ export const checkoutSessionFeatureFlagsSchema = z
     allow_tax_id: z.boolean().optional(),
     always_create_new_customer: z.boolean().optional(),
     redirect_immediately: z.boolean().optional(),
+    require_cardholder_name: z.boolean().optional(),
     require_phone_number: z.boolean().optional(),
+    require_tax_id: z.boolean().optional(),
+    require_terms_acceptance: z.boolean().optional(),
+    single_page: z.boolean().optional(),
   })
   .optional();
 
@@ -425,6 +446,10 @@ export const checkoutSessionCustomFieldSchema = z.object({
 // `assertDiscountFieldsExclusive` (called from `createCheckoutSession` and
 // `buildCheckoutUrl`) rather than by a `.superRefine` on the schema, so
 // downstream consumers can still call `.extend()` on the base ZodObject.
+//
+// Request schemas strip unknown keys: handlers parse browser-supplied bodies,
+// so only the fields modelled here (every CheckoutSessionCreateParams field,
+// pinned by sdk-parity.test.ts) are forwarded to the API.
 export const checkoutSessionPayloadSchema = z.object({
   // Required fields
   product_cart: z
@@ -571,6 +596,85 @@ export type CheckoutSessionHandlerConfig = Pick<
   "bearerToken" | "environment"
 >;
 
+// Core validates the shape of these codes; the API owns the list of valid
+// values, so the guards only narrow the type for the SDK call.
+const isCountryCode = (code: string): code is DodoPayments.CountryCode =>
+  /^[A-Za-z]{2}$/.test(code);
+const isCurrency = (code: string): code is DodoPayments.Currency =>
+  /^[A-Za-z]{3}$/.test(code);
+const isSdkPaymentMethodType = (
+  type: PaymentMethodType,
+): type is DodoPayments.PaymentMethodTypes => type !== "sunbit";
+
+/**
+ * Maps a validated payload onto the SDK's request type.
+ */
+const toCheckoutSessionCreateParams = ({
+  billing_address,
+  billing_currency,
+  allowed_payment_method_types,
+  subscription_data,
+  ...rest
+}: CheckoutSessionPayload): DodoPayments.CheckoutSessionCreateParams => {
+  const params: DodoPayments.CheckoutSessionCreateParams = { ...rest };
+
+  if (subscription_data) {
+    const { on_demand, ...subscriptionRest } = subscription_data;
+    params.subscription_data = { ...subscriptionRest };
+    if (on_demand) {
+      const { product_currency, ...onDemandRest } = on_demand;
+      if (product_currency != null && !isCurrency(product_currency)) {
+        throw new Error(
+          `Invalid subscription_data.on_demand.product_currency: ${product_currency}`,
+        );
+      }
+      params.subscription_data.on_demand = {
+        ...onDemandRest,
+        ...(product_currency !== undefined && { product_currency }),
+      };
+    } else if (on_demand === null) {
+      params.subscription_data.on_demand = null;
+    }
+  } else if (subscription_data === null) {
+    params.subscription_data = null;
+  }
+
+  if (billing_address) {
+    const { country } = billing_address;
+    if (!isCountryCode(country)) {
+      throw new Error(`Invalid billing_address.country: ${country}`);
+    }
+    params.billing_address = { ...billing_address, country };
+  } else if (billing_address === null) {
+    params.billing_address = null;
+  }
+
+  if (billing_currency) {
+    if (!isCurrency(billing_currency)) {
+      throw new Error(`Invalid billing_currency: ${billing_currency}`);
+    }
+    params.billing_currency = billing_currency;
+  } else if (billing_currency === null) {
+    params.billing_currency = null;
+  }
+
+  if (allowed_payment_method_types) {
+    const sdkTypes = allowed_payment_method_types.filter(
+      isSdkPaymentMethodType,
+    );
+    if (sdkTypes.length !== allowed_payment_method_types.length) {
+      throw new Error(
+        "`sunbit` is not a payment method type the Dodo Payments API accepts; remove it from allowed_payment_method_types.",
+      );
+    }
+    params.allowed_payment_method_types = sdkTypes;
+  } else if (allowed_payment_method_types === null) {
+    params.allowed_payment_method_types = null;
+  }
+
+  return params;
+};
+
 /**
  * Creates a new Dodo Payments Checkout Session using the modern /checkouts endpoint.
  * This function provides a clean, type-safe interface to the Checkout Sessions API.
@@ -615,6 +719,8 @@ export const createCheckoutSession = async (
   // call .extend() on it.
   assertDiscountFieldsExclusive(validation.data);
 
+  const sdkPayload = toCheckoutSessionCreateParams(validation.data);
+
   // Initialize the DodoPayments client
   const dodopayments = new DodoPayments({
     bearerToken: config.bearerToken,
@@ -623,19 +729,7 @@ export const createCheckoutSession = async (
 
   try {
     // Use the official SDK for creating checkout sessions
-    const sdkPayload = {
-      ...validation.data,
-      ...(validation.data.billing_address && {
-        billing_address: {
-          ...validation.data.billing_address,
-          country: validation.data.billing_address.country as any,
-        },
-      }),
-    };
-
-    const session = await dodopayments.checkoutSessions.create(
-      sdkPayload as any,
-    );
+    const session = await dodopayments.checkoutSessions.create(sdkPayload);
 
     // Validate and return the response
     const responseValidation = checkoutSessionResponseSchema.safeParse(session);
