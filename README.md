@@ -52,21 +52,21 @@ export const POST = Webhooks({
 
 ## 📦 Available Adapters
 
-| Framework  | Package                    | Status |
-| ---------- | -------------------------- | ------ |
-| Next.js    | `@dodopayments/nextjs`     | ✅     |
-| Express    | `@dodopayments/express`    | ✅     |
-| Fastify    | `@dodopayments/fastify`    | ✅     |
-| Hono       | `@dodopayments/hono`       | ✅     |
-| React Router 7 | `@dodopayments/react-router` | ✅ |
-| Remix 2    | `@dodopayments/remix`      | 🛠️ Maintenance-only |
-| SvelteKit  | `@dodopayments/sveltekit`  | ✅     |
-| Astro      | `@dodopayments/astro`      | ✅     |
-| TanStack   | `@dodopayments/tanstack`   | ✅     |
-| Nuxt       | `@dodopayments/nuxt`       | ✅     |
-| BetterAuth | `@dodopayments/betterauth` | ✅     |
-| Convex     | `@dodopayments/convex`     | ✅     |
-| Bun        | `@dodopayments/bun`        | ✅     |
+| Framework      | Package                      | Status              |
+| -------------- | ---------------------------- | ------------------- |
+| Next.js        | `@dodopayments/nextjs`       | ✅                  |
+| Express        | `@dodopayments/express`      | ✅                  |
+| Fastify        | `@dodopayments/fastify`      | ✅                  |
+| Hono           | `@dodopayments/hono`         | ✅                  |
+| React Router 7 | `@dodopayments/react-router` | ✅                  |
+| Remix 2        | `@dodopayments/remix`        | 🛠️ Maintenance-only |
+| SvelteKit      | `@dodopayments/sveltekit`    | ✅                  |
+| Astro          | `@dodopayments/astro`        | ✅                  |
+| TanStack       | `@dodopayments/tanstack`     | ✅                  |
+| Nuxt           | `@dodopayments/nuxt`         | ✅                  |
+| BetterAuth     | `@dodopayments/betterauth`   | ✅                  |
+| Convex         | `@dodopayments/convex`       | ✅                  |
+| Bun            | `@dodopayments/bun`          | ✅                  |
 
 ## 🔧 Features
 

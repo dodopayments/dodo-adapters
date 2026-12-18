@@ -83,7 +83,9 @@ describe("Webhooks", () => {
 
     expect(response.status).toBe(200);
     expect(onPayload).toHaveBeenCalledTimes(1);
-    expect(onPayload.mock.calls[0]?.[0]).toMatchObject({ type: "future.event" });
+    expect(onPayload.mock.calls[0]?.[0]).toMatchObject({
+      type: "future.event",
+    });
   });
 
   it("answers 400 when a signed body is not a valid payload", async () => {
