@@ -1,5 +1,5 @@
-import { redirect, error, type RequestHandler } from "@sveltejs/kit";
-import type { RequestEvent } from "@sveltejs/kit";
+import type { RequestEvent, RequestHandler } from "@sveltejs/kit";
+import { textResponse } from "../http";
 import DodoPayments, { ClientOptions } from "dodopayments";
 
 export type CustomerPortalConfig = Pick<
@@ -20,7 +20,7 @@ export const CustomerPortal = ({
       params.send_email = true;
     }
     if (!customerId) {
-      throw error(400, "Missing customerId in query parameters");
+      return textResponse(400, "Missing customerId in query parameters");
     }
 
     const dodopayments = new DodoPayments({
@@ -39,7 +39,7 @@ export const CustomerPortal = ({
       });
     } catch (err: any) {
       console.error("Error creating customer portal session:", err);
-      throw error(
+      return textResponse(
         500,
         `Failed to create customer portal session: ${err.message}`,
       );
