@@ -13,3 +13,18 @@ updates:
     labels:
       - "dependencies"
     open-pull-requests-limit: 5
+
+  # npm version updates are limited to the Dodo Payments SDK. "increase" raises
+  # the range floor in package.json (not only the lockfile), so the published
+  # packages require the SDK version they were tested against. Security updates
+  # for every other npm dependency still arrive as before.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    versioning-strategy: increase
+    allow:
+      - dependency-name: "dodopayments"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 5
