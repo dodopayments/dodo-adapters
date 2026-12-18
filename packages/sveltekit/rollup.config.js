@@ -39,7 +39,7 @@ const config = [
         emitDeclarationOnly: false,
       }),
     ],
-    external: ["next", "zod", "@dodopayments/core"],
+    external: ["next", "zod", "@dodopayments/core", "@sveltejs/kit"],
   },
   // Type Declarations
   {

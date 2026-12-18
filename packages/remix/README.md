@@ -1,5 +1,7 @@
 # `@dodopayments/remix`
 
+> **Maintenance-only.** Remix 2 has become [React Router 7](https://reactrouter.com). This adapter keeps receiving fixes for existing Remix 2 apps but no new features. New projects (and apps that upgrade to React Router 7) should use [`@dodopayments/react-router`](https://www.npmjs.com/package/@dodopayments/react-router) instead.
+
 A typescript library that exports Handlers for Checkout, Customer Portal, and Webhook routes for easy integration with your Next.js app.
 
 > **AI Agent Integration Guide:** See the AI Agent Prompt section below for detailed instructions and guidance for AI assistants.

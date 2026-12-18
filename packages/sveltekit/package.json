@@ -1,13 +1,14 @@
 {
   "name": "@dodopayments/sveltekit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "build": "rollup -c",
     "dev": "rollup -c -w",
-    "check-types": "tsc --noEmit"
+    "test": "vitest run",
+    "check-types": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.kit2.json"
   },
   "exports": {
     ".": {
@@ -37,13 +38,17 @@
     "@rollup/plugin-commonjs": "^25.0.0",
     "@rollup/plugin-node-resolve": "^15.0.0",
     "@rollup/plugin-typescript": "^11.0.0",
+    "@sveltejs/kit": "^3.5.3",
     "rimraf": "^5.0.0",
     "rollup": "^4.0.0",
     "rollup-plugin-dts": "^6.1.0",
+    "sveltekit-v2": "npm:@sveltejs/kit@^2.70.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12",
     "standardwebhooks": "^1.0.0"
   },
   "peerDependencies": {
-    "@sveltejs/kit": "^2.20.3",
+    "@sveltejs/kit": "^2.20.3 || ^3",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "type": "module",
