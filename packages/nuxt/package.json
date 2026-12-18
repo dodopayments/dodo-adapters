@@ -21,7 +21,8 @@
   },
   "dependencies": {
     "@dodopayments/core": "^1.0.0",
-    "@nuxt/module-builder": "^1.0.1"
+    "@nuxt/module-builder": "^1.0.1",
+    "standardwebhooks": "^1.0.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^25.0.0",
