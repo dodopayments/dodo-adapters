@@ -189,9 +189,9 @@ describe("createCheckoutSession (mocked SDK)", () => {
 
     const [params] = checkoutSessionsCreate.mock.calls[0];
     expect(params).not.toHaveProperty("future_top_level_field");
-    expect(params.product_cart[0]).not.toHaveProperty("future_item_field");
-    expect(params.feature_flags).not.toHaveProperty("future_flag");
-    expect(params.customization).not.toHaveProperty("future_option");
+    expect(params).not.toHaveProperty(["product_cart", 0, "future_item_field"]);
+    expect(params).not.toHaveProperty(["feature_flags", "future_flag"]);
+    expect(params).not.toHaveProperty(["customization", "future_option"]);
   });
 
   it("rejects the deprecated sunbit payment method before calling the API", async () => {
