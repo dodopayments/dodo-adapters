@@ -1,8 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-## [0.3.0] - Unreleased
+## 0.4.0
 
 ### Added
 
@@ -21,6 +19,12 @@ All notable changes to this project will be documented in this file.
 
 - The SvelteKit 3 changes that touch endpoint code (`error()` taking a string message, `redirect()` needing an `external` option for other origins, `RequestEvent` properties becoming `readonly`, every thrown error going through `handleError`) do not affect these handlers. The customer portal handler already redirects by returning a 302 `Response`, so the new `redirect()` origin check does not apply.
 - SvelteKit 3 itself requires Node.js 22.17 or later, Svelte 5.57.1 or later, Vite 8 and TypeScript 6 or later.
+
+## 0.3.0
+
+- Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.
+
+All notable changes to this project will be documented in this file.
 
 ## [0.2.11] - 2026-10-26
 

@@ -1,6 +1,6 @@
 {
   "name": "@dodopayments/sveltekit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publishConfig": {
     "access": "public"
   },
@@ -18,7 +18,7 @@
     }
   },
   "dependencies": {
-    "@dodopayments/core": "^0.3.16"
+    "@dodopayments/core": "^1.0.0"
   },
   "keywords": [
     "payments",
@@ -44,7 +44,8 @@
     "rollup-plugin-dts": "^6.1.0",
     "sveltekit-v2": "npm:@sveltejs/kit@^2.70.4",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "standardwebhooks": "^1.0.0"
   },
   "peerDependencies": {
     "@sveltejs/kit": "^2.20.3 || ^3",
