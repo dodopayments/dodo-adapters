@@ -43,8 +43,7 @@
     "url": "https://dodopayments.com"
   },
   "devDependencies": {
-    "@dodo/typescript-config": "*",
-    "rimraf": "^5.0.0"
+    "@dodo/typescript-config": "*"
   },
   "peerDependencies": {
     "better-auth": "^1.7.7",
