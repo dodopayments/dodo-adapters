@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "@dodopayments/core": "^1.0.0",
-    "@nuxt/module-builder": "^1.0.1",
-    "standardwebhooks": "^1.0.0"
+    "@nuxt/module-builder": "^1.0.4",
+    "standardwebhooks": "^1.4.2"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^25.0.0",
@@ -34,8 +34,8 @@
     "h3": "^1.15.11",
     "nuxt": "^4.7.1",
     "rimraf": "^5.0.0",
-    "rollup": "^4.0.0",
-    "rollup-plugin-dts": "^6.1.0",
+    "rollup": "^4.71.1",
+    "rollup-plugin-dts": "^6.5.1",
     "vitest": "^4.1.12"
   },
   "peerDependencies": {

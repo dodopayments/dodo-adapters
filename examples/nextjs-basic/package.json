@@ -15,19 +15,19 @@
   },
   "dependencies": {
     "@dodopayments/nextjs": "*",
-    "next": "^16.4.6",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^20.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.1",
-    "eslint-config-next": "^16.0.1",
-    "prettier": "^3.6.2",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.3"
   }
 }
