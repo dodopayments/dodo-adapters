@@ -109,8 +109,7 @@ export const dodo = new DodoPayments(components.dodopayments, {
   },
   apiKey: process.env.DODO_PAYMENTS_API_KEY!,
   environment: process.env.DODO_PAYMENTS_ENVIRONMENT as
-    | "test_mode"
-    | "live_mode",
+    "test_mode" | "live_mode",
 } as DodoPaymentsClientConfig);
 
 // Export the API methods for use in your app
