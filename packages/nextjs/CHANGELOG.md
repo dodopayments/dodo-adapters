@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Widen the `next` peer dependency back to `^14.0.0 || ^15.0.0 || ^16.0.0`. 0.4.0 declared `^16.3.5` (a Dependabot range bump in #142, not a code change), so installing it in a Next.js 14 or 15 app failed with `ERESOLVE` unless `--legacy-peer-deps` was used. The adapter only uses `NextRequest`, `NextResponse` (`new NextResponse`, `.json`, `.redirect`) and the `next/server`, `next/navigation` and `next/headers` entry points, which exist with the same behaviour in Next.js 14, 15 and 16. No code change.
+
 ## 0.4.0
 
 - Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Lower the `@tanstack/react-start` dependency floor back to `^1.129.8` (0.3.0 declared `^1.170.1`, raised by a Dependabot range bump in #196 with no code change). The adapter does not import `@tanstack/react-start`, and apps on an earlier 1.x release no longer get a second copy of it installed. No code change.
+
 ## 0.3.0
 
 - Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.
