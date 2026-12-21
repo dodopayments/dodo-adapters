@@ -1,9 +1,5 @@
 # Changelog
 
-## 0.3.1
-
-- Lower the `express` dependency floor back to `^5.1.0` (0.3.0 declared `^5.3.0`, raised by a Dependabot range bump in #196 with no code change). The adapter only uses the `Request` and `Response` types from `express`, so any Express 5 release works, and apps on Express 5.1 or 5.2 no longer get a second copy of `express` installed. No code change.
-
 ## 0.3.0
 
 - Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.
