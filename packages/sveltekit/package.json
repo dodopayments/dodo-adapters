@@ -39,7 +39,6 @@
     "@rollup/plugin-node-resolve": "^15.0.0",
     "@rollup/plugin-typescript": "^11.0.0",
     "@sveltejs/kit": "^3.5.3",
-    "rimraf": "^5.0.0",
     "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
     "sveltekit-v2": "npm:@sveltejs/kit@^2.70.4",
