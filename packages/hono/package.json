@@ -40,7 +40,7 @@
     "@rollup/plugin-typescript": "^11.0.0",
     "hono": "^5.0.3",
     "hono-v4": "npm:hono@^4.13.27",
-    "rimraf": "^5.0.0",
+    "rimraf": "^6.1.5",
     "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
     "vitest": "^4.1.12",
