@@ -27,6 +27,10 @@ updates:
       interval: "weekly"
     versioning-strategy: increase
     groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       npm-minor-and-patch:
         patterns:
           - "*"
