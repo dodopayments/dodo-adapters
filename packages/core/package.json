@@ -35,7 +35,7 @@
     }
   },
   "dependencies": {
-    "dodopayments": "^2.67.0",
+    "dodopayments": "^2.68.0",
     "standardwebhooks": "^1.4.2"
   },
   "peerDependencies": {

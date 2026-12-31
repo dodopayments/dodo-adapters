@@ -45,7 +45,7 @@
     "typescript": "^6.0.3",
     "vitest": "^4.1.12",
     "standardwebhooks": "^1.4.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3"
+    "@sveltejs/vite-plugin-svelte": "^7.4.0"
   },
   "peerDependencies": {
     "@sveltejs/kit": "^2.20.3 || ^3",
