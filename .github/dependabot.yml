@@ -7,6 +7,10 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       github-actions:
         patterns:
           - "*"
@@ -27,6 +31,10 @@ updates:
       interval: "weekly"
     versioning-strategy: increase
     groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       npm-minor-and-patch:
         patterns:
           - "*"
