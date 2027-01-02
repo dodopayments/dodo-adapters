@@ -108,6 +108,25 @@ describe("core 1.2.0 webhook events", () => {
       future_field: "kept",
     });
   });
+
+  it("product.updated parses for a product that delivers a link and no files", () => {
+    const delivery = {
+      external_url: "https://example.com/download",
+      files: null,
+      instructions: null,
+    };
+    const parsed = WebhookPayloadSchema.parse(
+      webhookEvent("product.updated", {
+        ...productData,
+        digital_product_delivery: delivery,
+      }),
+    );
+
+    expect(parsed.data).toMatchObject({
+      created_at: new Date(FIXTURE_TIMESTAMP),
+      digital_product_delivery: delivery,
+    });
+  });
 });
 
 describe("unknown fields survive webhook parsing", () => {

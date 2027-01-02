@@ -894,7 +894,27 @@ export const ProductSchema = looseObject({
   updated_at: isoDate(),
   addons: z.array(z.string()).nullable().optional(),
   description: z.string().nullable().optional(),
-  digital_product_delivery: digitalProductDeliverySchema.nullable().optional(),
+  /**
+   * @deprecated Use `entitlements` instead. The files are not those of an
+   * entitlement grant: they have `file_name` and `url`, and `files` can be
+   * `null`. The SDK type does not show this.
+   */
+  digital_product_delivery: looseObject({
+    external_url: z.string().nullable().optional(),
+    files: z
+      .array(
+        looseObject({
+          file_id: z.string(),
+          file_name: z.string().optional(),
+          url: z.string().optional(),
+        }),
+      )
+      .nullable()
+      .optional(),
+    instructions: z.string().nullable().optional(),
+  })
+    .nullable()
+    .optional(),
   image: z.string().nullable().optional(),
   /** @deprecated Use `entitlements` instead. */
   license_key_activation_message: z.string().nullable().optional(),

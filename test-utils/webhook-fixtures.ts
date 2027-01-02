@@ -187,6 +187,11 @@ export const productData = {
   business_id: "bus_1",
   created_at: FIXTURE_TIMESTAMP,
   credit_entitlements: [],
+  digital_product_delivery: {
+    external_url: null,
+    files: [{ file_id: "file_1", file_name: "a.pdf", url: "https://f/a.pdf" }],
+    instructions: "Open the file",
+  },
   entitlements: [
     {
       id: "ent_1",
