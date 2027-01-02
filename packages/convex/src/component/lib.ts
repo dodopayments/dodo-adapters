@@ -116,6 +116,7 @@ const checkoutSessionPayloadValidator = v.object({
   minimal_address: v.optional(v.boolean()),
   payment_method_id: v.optional(v.string()),
   product_collection_id: v.optional(v.string()),
+  session_expires_in_minutes: v.optional(v.number()),
   short_link: v.optional(v.boolean()),
   tax_id: v.optional(v.string()),
   customization: v.optional(
@@ -124,6 +125,9 @@ const checkoutSessionPayloadValidator = v.object({
         v.union(v.literal("standard"), v.literal("express")),
       ),
       force_language: v.optional(v.string()),
+      google_pay_button_style: v.optional(
+        v.union(v.literal("standard"), v.literal("logo_only")),
+      ),
       payment_method_layout: v.optional(
         v.union(v.literal("accordion"), v.literal("tabs")),
       ),

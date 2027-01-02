@@ -315,6 +315,11 @@ export const paymentMethodTypeSchema = z.enum([
   "satispay",
   "splitit",
   "stripe_link",
+  "rabbit_line_pay",
+  "payu",
+  "mybank",
+  "skrill",
+  "spei",
 ]);
 
 // Color configuration for a single theme mode. All color fields accept
@@ -362,6 +367,8 @@ export const checkoutSessionCustomizationSchema = z
     // `express` shows only the express wallets (Apple Pay, Google Pay, ...).
     checkout_variant: z.enum(["standard", "express"]).optional(),
     force_language: z.string().nullable().optional(),
+    // `logo_only` hides the saved cards that Google can show on the button.
+    google_pay_button_style: z.enum(["standard", "logo_only"]).optional(),
     payment_method_layout: z.enum(["accordion", "tabs"]).nullable().optional(),
     show_inline_discount_input: z.boolean().optional(),
     // Only applies to the `express` variant.
@@ -507,6 +514,8 @@ export const checkoutSessionPayloadSchema = z.object({
   payment_method_id: z.string().nullable().optional(),
   product_collection_id: z.string().nullable().optional(),
   return_url: z.string().url().nullable().optional(),
+  // 15 to 1440 (the default). Omit it when `confirm` is true.
+  session_expires_in_minutes: z.number().int().nullable().optional(),
   short_link: z.boolean().optional(),
   show_saved_payment_methods: z.boolean().optional(),
   subscription_data: checkoutSessionSubscriptionDataSchema,

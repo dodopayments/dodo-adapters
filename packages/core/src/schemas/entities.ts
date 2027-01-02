@@ -37,6 +37,12 @@ const billingAddressSchema = looseObject({
   zipcode: z.string().nullable().optional(),
 });
 
+/** A Dodo fee in minor units of `currency` (SDK `FeeAmount`). */
+const feeAmountSchema = looseObject({
+  amount: z.number(),
+  currency: z.string(),
+});
+
 const customFieldResponseSchema = looseObject({
   key: z.string(),
   value: z.string(),
@@ -186,6 +192,7 @@ const disputeSchema = looseObject({
   remarks: z.string().nullable().optional(),
   /** Deadline to respond to the dispute. */
   respond_by: isoDate().optional(),
+  fee: feeAmountSchema.nullable().optional(),
 });
 
 // The full `GetDispute` shape used by the standalone dispute.* webhooks.
@@ -209,6 +216,14 @@ const getDisputeSchema = looseObject({
   /** The policies the customer accepted on the disputed payment. */
   accepted_policies: z.array(acceptedPolicySchema).optional(),
   terms_accepted_at: isoDate().nullable().optional(),
+  /** Last save of the draft evidence; `null` when there is no draft. */
+  draft_updated_at: isoDate().nullable().optional(),
+  fee: feeAmountSchema.nullable().optional(),
+  /** The card network, for example `visa`. */
+  network: z.string().nullable().optional(),
+  /** The network's reason code, for example `10.4`. */
+  network_reason_code: z.string().nullable().optional(),
+  reason_title: z.string().nullable().optional(),
 });
 
 export const PaymentSchema = looseObject({
@@ -276,6 +291,7 @@ export const PaymentSchema = looseObject({
     .nullable()
     .optional(),
   refund_status: z.enum(["partial", "full"]).nullable().optional(),
+  settlement_fee: z.number().nullable().optional(),
   settlement_tax: z.number().nullable().optional(),
   status: intentStatusSchema.nullable().optional(),
   subscription_id: z.string().nullable().optional(),
@@ -333,6 +349,7 @@ const creditEntitlementCartResponseSchema = looseObject({
   remaining_balance: z.string(),
   rollover_enabled: z.boolean(),
   unit: z.string(),
+  expires_at_renewal: z.boolean().optional(),
   expires_after_days: z.number().nullable().optional(),
   low_balance_threshold_percent: z.number().nullable().optional(),
   max_rollover_count: z.number().nullable().optional(),
@@ -414,6 +431,8 @@ export const SubscriptionSchema = looseObject({
   billing_mode: billingModeSchema.optional(),
   /** `true` when the subscription has a saved payment method. */
   has_payment_method: z.boolean().optional(),
+  pause_at_next_billing_date: z.boolean().optional(),
+  trial_type: z.enum(["none", "free", "paid"]).optional(),
   cancellation_comment: z.string().nullable().optional(),
   cancellation_feedback: cancellationFeedbackSchema.nullable().optional(),
   cancelled_at: isoDate().nullable().optional(),
@@ -439,9 +458,13 @@ export const SubscriptionSchema = looseObject({
   payment_method_id: z.string().nullable().optional(),
   /** Days from invoice finalise to due date (invoice-led billing). */
   payment_terms_days: z.number().nullable().optional(),
+  /** When a paused subscription, or a scheduled pause, resumes. */
+  resumes_at: isoDate().nullable().optional(),
   scheduled_change: scheduledPlanChangeSchema.nullable().optional(),
   tax_id: z.string().nullable().optional(),
   trial_amount: z.number().nullable().optional(),
+  trial_end: isoDate().nullable().optional(),
+  trial_start: isoDate().nullable().optional(),
 });
 
 export const RefundSchema = looseObject({
@@ -459,6 +482,7 @@ export const RefundSchema = looseObject({
   is_refunded_by_ethoca: z.boolean().optional(),
   amount: z.number().nullable().optional(),
   currency: z.string().nullable().optional(),
+  fee: feeAmountSchema.nullable().optional(),
   network_reference: z.string().nullable().optional(),
   network_reference_type: refundNetworkReferenceTypeSchema
     .nullable()
@@ -561,6 +585,95 @@ export const CheckoutSessionBlockedSchema = looseObject({
   domain: z.string().nullable().optional(),
 });
 
+/** The `data` of `checkout_session.created`, `.updated` and `.expired`. */
+export const CheckoutSessionSchema = looseObject({
+  payload_type: z.literal("CheckoutSession"),
+  billing_address: looseObject({
+    city: z.string().nullable().optional(),
+    country: z.string().nullable().optional(),
+    state: z.string().nullable().optional(),
+    street: z.string().nullable().optional(),
+    zipcode: z.string().nullable().optional(),
+  }),
+  checkout_session_id: z.string(),
+  created_at: isoDate(),
+  discount_codes: z.array(z.string()),
+  expires_at: isoDate(),
+  origin: z.enum(["merchant", "recovery", "dunning"]),
+  product_cart: z.array(
+    looseObject({
+      product_id: z.string(),
+      quantity: z.number(),
+      /** Set by the merchant for a pay-what-you-want product. */
+      amount: z.number().nullable().optional(),
+    }),
+  ),
+  session_type: z.enum(["one_time", "subscription"]),
+  /** `expired` does not cancel a payment: `payment.succeeded` is the proof. */
+  status: z.enum(["open", "paid", "expired"]),
+  updated_at: isoDate(),
+  billing_currency: z.string().nullable().optional(),
+  customer_email: z.string().nullable().optional(),
+  customer_id: z.string().nullable().optional(),
+  customer_name: z.string().nullable().optional(),
+  metadata: z.unknown(),
+  payment_id: z.string().nullable().optional(),
+  payment_status: intentStatusSchema.nullable().optional(),
+});
+
+/** The `data` of every `customer.*` webhook. */
+export const CustomerSchema = looseObject({
+  payload_type: z.literal("Customer"),
+  business_id: z.string(),
+  created_at: isoDate(),
+  customer_id: z.string(),
+  email: z.string(),
+  name: z.string(),
+  blocked_at: isoDate().nullable().optional(),
+  blocklist_entry_id: z.string().nullable().optional(),
+  metadata: metadataSchema.optional(),
+  phone_number: z.string().nullable().optional(),
+  /** The language of the customer emails. `null` gives English. */
+  preferred_locale: z.string().nullable().optional(),
+});
+
+/** The `data` of every `discount.*` webhook. */
+export const DiscountSchema = looseObject({
+  payload_type: z.literal("Discount"),
+  /** Basis points for a `percentage` discount (540 is 5.4%). */
+  amount: z.number(),
+  business_id: z.string(),
+  code: z.string(),
+  created_at: isoDate(),
+  customer_eligibility: z.enum(["any", "first_time", "existing", "specific"]),
+  discount_id: z.string(),
+  metadata: metadataSchema,
+  preserve_on_plan_change: z.boolean(),
+  /** Product and add-on IDs. Empty covers all items. */
+  restricted_to: z.array(z.string()),
+  times_used: z.number(),
+  type: discountTypeSchema,
+  currency_options: z
+    .array(
+      looseObject({
+        currency: z.string(),
+        is_default: z.boolean(),
+        minimum_subtotal: z.number(),
+        max_amount_possible: z.number().nullable().optional(),
+      }),
+    )
+    .optional(),
+  /** `null` for a live discount. */
+  deleted_at: isoDate().nullable().optional(),
+  expires_at: isoDate().nullable().optional(),
+  name: z.string().nullable().optional(),
+  per_customer_usage_limit: z.number().nullable().optional(),
+  starts_at: isoDate().nullable().optional(),
+  subscription_cycles: z.number().nullable().optional(),
+  times_reserved: z.number().nullable().optional(),
+  usage_limit: z.number().nullable().optional(),
+});
+
 export const AbandonedCheckoutSchema = looseObject({
   payload_type: z.literal("AbandonedCheckout"),
   abandoned_at: isoDate(),
@@ -654,6 +767,169 @@ export const EntitlementGrantSchema = looseObject({
   revocation_reason: z.string().nullable().optional(),
   revoked_at: isoDate().nullable().optional(),
   subscription_id: z.string().nullable().optional(),
+});
+
+/** Price fields that the three SDK `Price` variants share. */
+const priceFields = {
+  currency: z.string(),
+  /** @deprecated Rounded to a whole percent. Use `discount_bps` instead. */
+  discount: z.number().optional(),
+  discount_bps: z.number().nullable().optional(),
+  purchasing_power_parity: z.boolean().optional(),
+  tax_inclusive: z.boolean().nullable().optional(),
+};
+
+/** Billing fields of the `recurring_price` and `usage_based_price` variants. */
+const billingPeriodFields = {
+  payment_frequency_count: z.number(),
+  payment_frequency_interval: timeIntervalSchema,
+  subscription_period_count: z.number(),
+  subscription_period_interval: timeIntervalSchema,
+};
+
+/** SDK `Price`. Amounts are in minor units of `currency`. */
+const priceSchema = z.discriminatedUnion("type", [
+  looseObject({
+    ...priceFields,
+    type: z.literal("one_time_price"),
+    price: z.number(),
+    pay_what_you_want: z.boolean().optional(),
+    suggested_price: z.number().nullable().optional(),
+  }),
+  looseObject({
+    ...priceFields,
+    ...billingPeriodFields,
+    type: z.literal("recurring_price"),
+    price: z.number(),
+    trial_amount: z.number().nullable().optional(),
+    trial_apply_discounts: z.boolean().nullable().optional(),
+    trial_payment_method_optional: z.boolean().optional(),
+    trial_period_days: z.number().optional(),
+    zero_amount_payment_method_optional: z.boolean().optional(),
+  }),
+  looseObject({
+    ...priceFields,
+    ...billingPeriodFields,
+    type: z.literal("usage_based_price"),
+    fixed_price: z.number(),
+    meters: z
+      .array(
+        looseObject({
+          meter_id: z.string(),
+          credit_entitlement_id: z.string().nullable().optional(),
+          description: z.string().nullable().optional(),
+          free_threshold: z.number().nullable().optional(),
+          measurement_unit: z.string().nullable().optional(),
+          meter_units_per_credit: z.string().nullable().optional(),
+          name: z.string().nullable().optional(),
+          price_per_unit: z.string().nullable().optional(),
+        }),
+      )
+      .nullable()
+      .optional(),
+    usage_threshold_amount: z.number().nullable().optional(),
+    usage_threshold_failure_action: z
+      .enum(["hold", "continue"])
+      .nullable()
+      .optional(),
+  }),
+]);
+
+/** A credit entitlement of a product (SDK `CreditEntitlementMappingResponse`). */
+const productCreditEntitlementSchema = looseObject({
+  id: z.string(),
+  auto_top_up: looseObject({
+    enabled: z.boolean(),
+    credits: z.string().nullable().optional(),
+    max_refills_per_period: z.number().nullable().optional(),
+    threshold: z.string().nullable().optional(),
+  }),
+  credit_entitlement_id: z.string(),
+  credit_entitlement_name: z.string(),
+  credit_entitlement_unit: z.string(),
+  credits_amount: z.string(),
+  expires_at_renewal: z.boolean(),
+  overage_behavior: cbbOverageBehaviorSchema,
+  overage_enabled: z.boolean(),
+  proration_behavior: z.enum(["prorate", "no_prorate"]),
+  rollover_enabled: z.boolean(),
+  trial_credits_expire_after_trial: z.boolean(),
+  currency: z.string().nullable().optional(),
+  expires_after_days: z.number().nullable().optional(),
+  low_balance_threshold_percent: z.number().nullable().optional(),
+  max_rollover_count: z.number().nullable().optional(),
+  overage_limit: z.string().nullable().optional(),
+  price_per_unit: z.string().nullable().optional(),
+  rollover_percentage: z.number().nullable().optional(),
+  rollover_timeframe_count: z.number().nullable().optional(),
+  rollover_timeframe_interval: timeIntervalSchema.nullable().optional(),
+  trial_credits: z.string().nullable().optional(),
+});
+
+/** The `data` of every `product.*` webhook. */
+export const ProductSchema = looseObject({
+  payload_type: z.literal("Product"),
+  brand_id: z.string(),
+  business_id: z.string(),
+  created_at: isoDate(),
+  credit_entitlements: z.array(productCreditEntitlementSchema),
+  entitlements: z.array(
+    looseObject({
+      id: z.string(),
+      /** The keys depend on `integration_type`. */
+      integration_config: z.record(z.any()),
+      integration_type: entitlementIntegrationTypeSchema,
+      name: z.string(),
+      description: z.string().nullable().optional(),
+    }),
+  ),
+  is_archived: z.boolean(),
+  is_recurring: z.boolean(),
+  /** @deprecated Use `entitlements` instead. */
+  license_key_enabled: z.boolean(),
+  metadata: metadataSchema,
+  price: priceSchema,
+  product_id: z.string(),
+  tax_category: z.string(),
+  updated_at: isoDate(),
+  addons: z.array(z.string()).nullable().optional(),
+  description: z.string().nullable().optional(),
+  /**
+   * @deprecated Use `entitlements` instead. The files are not those of an
+   * entitlement grant: they have `file_name` and `url`, and `files` can be
+   * `null`. The SDK type does not show this.
+   */
+  digital_product_delivery: looseObject({
+    external_url: z.string().nullable().optional(),
+    files: z
+      .array(
+        looseObject({
+          file_id: z.string(),
+          file_name: z.string().optional(),
+          url: z.string().optional(),
+        }),
+      )
+      .nullable()
+      .optional(),
+    instructions: z.string().nullable().optional(),
+  })
+    .nullable()
+    .optional(),
+  image: z.string().nullable().optional(),
+  /** @deprecated Use `entitlements` instead. */
+  license_key_activation_message: z.string().nullable().optional(),
+  /** @deprecated Use `entitlements` instead. */
+  license_key_activations_limit: z.number().nullable().optional(),
+  license_key_duration: looseObject({
+    count: z.number(),
+    interval: timeIntervalSchema,
+  })
+    .nullable()
+    .optional(),
+  name: z.string().nullable().optional(),
+  pricing_mode: z.enum(["by_currency", "by_country"]).nullable().optional(),
+  product_collection_id: z.string().nullable().optional(),
+  receipt_note: z.string().nullable().optional(),
 });
 
 export const payoutStatusSchema = z.enum([
@@ -840,6 +1116,10 @@ export type CreditAutoTopUp = z.infer<typeof CreditAutoTopUpSchema>;
 export type CheckoutSessionBlocked = z.infer<
   typeof CheckoutSessionBlockedSchema
 >;
+export type CheckoutSession = z.infer<typeof CheckoutSessionSchema>;
+export type Customer = z.infer<typeof CustomerSchema>;
+export type Product = z.infer<typeof ProductSchema>;
+export type Discount = z.infer<typeof DiscountSchema>;
 export type AbandonedCheckout = z.infer<typeof AbandonedCheckoutSchema>;
 export type DunningAttempt = z.infer<typeof DunningAttemptSchema>;
 export type EntitlementGrant = z.infer<typeof EntitlementGrantSchema>;

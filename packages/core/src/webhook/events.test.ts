@@ -2,8 +2,13 @@ import { Webhook } from "standardwebhooks";
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  checkoutSessionData,
+  customerData,
+  discountData,
+  FIXTURE_TIMESTAMP,
   invoiceData,
   paymentData,
+  productData,
   subscriptionData,
   webhookEvent,
 } from "../../../../test-utils/webhook-fixtures";
@@ -76,6 +81,51 @@ describe("core 1.0.0 webhook events", () => {
       "onSubscriptionPastDue",
       "onSubscriptionPaymentMethodInactive",
     ]);
+  });
+});
+
+describe("core 1.2.0 webhook events", () => {
+  it.each([
+    ["subscription.upcoming_resume", subscriptionData],
+    ["subscription.reactivated", subscriptionData],
+    ["checkout_session.created", checkoutSessionData],
+    ["checkout_session.updated", checkoutSessionData],
+    ["checkout_session.expired", { ...checkoutSessionData, status: "expired" }],
+    ["customer.created", customerData],
+    ["customer.updated", customerData],
+    ["product.created", productData],
+    ["product.updated", { ...productData, is_archived: true }],
+    ["discount.created", discountData],
+    ["discount.updated", discountData],
+    ["discount.deleted", { ...discountData, deleted_at: FIXTURE_TIMESTAMP }],
+  ] as const)("%s parses as a known event", (type, data) => {
+    const parsed = WebhookPayloadSchema.parse(webhookEvent(type, data));
+
+    expect(parsed.type).toBe(type);
+    // The typed schema parses dates; the unknown-event fallback does not.
+    expect(parsed.data).toMatchObject({
+      created_at: new Date(FIXTURE_TIMESTAMP),
+      future_field: "kept",
+    });
+  });
+
+  it("product.updated parses for a product that delivers a link and no files", () => {
+    const delivery = {
+      external_url: "https://example.com/download",
+      files: null,
+      instructions: null,
+    };
+    const parsed = WebhookPayloadSchema.parse(
+      webhookEvent("product.updated", {
+        ...productData,
+        digital_product_delivery: delivery,
+      }),
+    );
+
+    expect(parsed.data).toMatchObject({
+      created_at: new Date(FIXTURE_TIMESTAMP),
+      digital_product_delivery: delivery,
+    });
   });
 });
 

@@ -2,6 +2,33 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.2.0
+
+- Require `dodopayments` `^2.74.0`.
+- Typed handlers and payload schemas for 12 webhook events. Before, these events only reached `onPayload`.
+
+  | Event                          | Handler                        | `data` schema           |
+  | ------------------------------ | ------------------------------ | ----------------------- |
+  | `subscription.upcoming_resume` | `onSubscriptionUpcomingResume` | `SubscriptionSchema`    |
+  | `subscription.reactivated`     | `onSubscriptionReactivated`    | `SubscriptionSchema`    |
+  | `checkout_session.created`     | `onCheckoutSessionCreated`     | `CheckoutSessionSchema` |
+  | `checkout_session.updated`     | `onCheckoutSessionUpdated`     | `CheckoutSessionSchema` |
+  | `checkout_session.expired`     | `onCheckoutSessionExpired`     | `CheckoutSessionSchema` |
+  | `customer.created`             | `onCustomerCreated`            | `CustomerSchema`        |
+  | `customer.updated`             | `onCustomerUpdated`            | `CustomerSchema`        |
+  | `product.created`              | `onProductCreated`             | `ProductSchema`         |
+  | `product.updated`              | `onProductUpdated`             | `ProductSchema`         |
+  | `discount.created`             | `onDiscountCreated`            | `DiscountSchema`        |
+  | `discount.updated`             | `onDiscountUpdated`            | `DiscountSchema`        |
+  | `discount.deleted`             | `onDiscountDeleted`            | `DiscountSchema`        |
+
+- New optional fields on webhook entities. The timestamps among them now arrive as `Date`, like the other timestamps; before, they passed through as strings.
+  - Subscription: `pause_at_next_billing_date`, `resumes_at`, `trial_type`, `trial_start`, `trial_end`, `credit_entitlement_cart[].expires_at_renewal`
+  - Dispute: `fee`, `network`, `network_reason_code`, `reason_title`, `draft_updated_at`
+  - Payment: `settlement_fee`, `disputes[].fee`
+  - Refund: `fee`
+- Checkout session options: `session_expires_in_minutes`, `customization.google_pay_button_style`, and the payment method types `rabbit_line_pay`, `payu`, `mybank`, `skrill` and `spei`.
+
 ## 1.1.0
 
 - Require `dodopayments` `^2.67.0` (spec synced to prod 1.128.8).

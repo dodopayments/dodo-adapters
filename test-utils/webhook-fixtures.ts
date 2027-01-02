@@ -151,6 +151,95 @@ export const invoiceData = {
   future_field: "kept",
 } as const;
 
+export const checkoutSessionData = {
+  payload_type: "CheckoutSession",
+  billing_address: { country: "US", zipcode: "94107" },
+  checkout_session_id: "cks_1",
+  created_at: FIXTURE_TIMESTAMP,
+  discount_codes: ["SAVE10"],
+  expires_at: FIXTURE_TIMESTAMP,
+  origin: "merchant",
+  product_cart: [{ product_id: "prod_1", quantity: 1, amount: null }],
+  session_type: "one_time",
+  status: "open",
+  updated_at: FIXTURE_TIMESTAMP,
+  customer_email: "ada@example.com",
+  payment_status: null,
+  future_field: "kept",
+} as const;
+
+export const customerData = {
+  payload_type: "Customer",
+  business_id: "bus_1",
+  created_at: FIXTURE_TIMESTAMP,
+  customer_id: "cus_1",
+  email: "ada@example.com",
+  name: "Ada",
+  blocked_at: null,
+  metadata: {},
+  preferred_locale: "fr",
+  future_field: "kept",
+} as const;
+
+export const productData = {
+  payload_type: "Product",
+  brand_id: "brand_1",
+  business_id: "bus_1",
+  created_at: FIXTURE_TIMESTAMP,
+  credit_entitlements: [],
+  digital_product_delivery: {
+    external_url: null,
+    files: [{ file_id: "file_1", file_name: "a.pdf", url: "https://f/a.pdf" }],
+    instructions: "Open the file",
+  },
+  entitlements: [
+    {
+      id: "ent_1",
+      integration_config: { feature_id: "pro", feature_type: "boolean" },
+      integration_type: "feature_flag",
+      name: "Pro",
+    },
+  ],
+  is_archived: false,
+  is_recurring: true,
+  license_key_enabled: false,
+  metadata: {},
+  price: {
+    type: "recurring_price",
+    currency: "USD",
+    price: 1000,
+    payment_frequency_count: 1,
+    payment_frequency_interval: "Month",
+    subscription_period_count: 20,
+    subscription_period_interval: "Year",
+    discount_bps: 1250,
+  },
+  product_id: "prod_1",
+  tax_category: "saas",
+  updated_at: FIXTURE_TIMESTAMP,
+  future_field: "kept",
+} as const;
+
+export const discountData = {
+  payload_type: "Discount",
+  amount: 540,
+  business_id: "bus_1",
+  code: "SAVE",
+  created_at: FIXTURE_TIMESTAMP,
+  customer_eligibility: "any",
+  discount_id: "dsc_1",
+  metadata: {},
+  preserve_on_plan_change: false,
+  restricted_to: [],
+  times_used: 0,
+  type: "percentage",
+  currency_options: [
+    { currency: "USD", is_default: true, minimum_subtotal: 0 },
+  ],
+  deleted_at: null,
+  future_field: "kept",
+} as const;
+
 /** Wraps `data` in the webhook envelope the API delivers. */
 export const webhookEvent = <TType extends string, TData>(
   type: TType,
