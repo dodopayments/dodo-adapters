@@ -10,7 +10,7 @@
     "@rollup/plugin-json": "^6.2.0",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@rollup/plugin-typescript": "^12.1.4",
-    "@sindresorhus/tsconfig": "^7.0.0",
+    "@sindresorhus/tsconfig": "^9.0.0",
     "@sveltejs/kit": "^2.70.4",
     "@types/express": "^5.0.6",
     "prettier": "^3.10.3",
