@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1
+
+- Requires `@dodopayments/core` `^1.2.0`: typed handlers for the `checkout_session.*`, `customer.*`, `product.*`, `discount.*`, `subscription.upcoming_resume`, `subscription.reactivated` and `credit.auto_top_up.*` webhook events, and the new checkout session options.
+- The README lists every webhook event handler.
+
 ## 1.7.0
 
 - Require `@dodopayments/core` `^1.0.0` (dodopayments SDK 2.66 parity): typed handlers for the `invoice.*`, `subscription.past_due` and `subscription.payment_method_inactive` webhook events, newer payload fields passed through to handlers, and the new checkout session options.

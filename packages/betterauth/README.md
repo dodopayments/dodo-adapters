@@ -518,6 +518,52 @@ use: [
     onSubscriptionUpdated: async (payload) => {
       console.log("Subscription updated:", payload);
     },
+    onSubscriptionPaused: async (payload) => {
+      console.log("Subscription paused:", payload);
+    },
+    onSubscriptionUnpaused: async (payload) => {
+      console.log("Subscription unpaused:", payload);
+    },
+    onSubscriptionUpdatePaymentMethod: async (payload) => {
+      console.log("Subscription update payment method:", payload);
+    },
+    onSubscriptionPastDue: async (payload) => {
+      console.log("Subscription past due:", payload);
+    },
+    onSubscriptionPaymentMethodInactive: async (payload) => {
+      console.log("Subscription payment method inactive:", payload);
+    },
+    onSubscriptionUpcomingResume: async (payload) => {
+      console.log("Subscription upcoming resume:", payload);
+    },
+    onSubscriptionReactivated: async (payload) => {
+      console.log("Subscription reactivated:", payload);
+    },
+    // Invoice event handlers
+    onInvoiceFinalized: async (payload) => {
+      console.log("Invoice finalized:", payload);
+    },
+    onInvoiceSent: async (payload) => {
+      console.log("Invoice sent:", payload);
+    },
+    onInvoicePaid: async (payload) => {
+      console.log("Invoice paid:", payload);
+    },
+    onInvoicePaymentFailed: async (payload) => {
+      console.log("Invoice payment failed:", payload);
+    },
+    onInvoicePastDue: async (payload) => {
+      console.log("Invoice past due:", payload);
+    },
+    onInvoiceReopened: async (payload) => {
+      console.log("Invoice reopened:", payload);
+    },
+    onInvoiceVoided: async (payload) => {
+      console.log("Invoice voided:", payload);
+    },
+    onInvoiceMarkedUncollectable: async (payload) => {
+      console.log("Invoice marked uncollectable:", payload);
+    },
     // License key event handlers
     onLicenseKeyCreated: async (payload) => {
       console.log("License key created:", payload);
@@ -561,6 +607,81 @@ use: [
     onCreditBalanceLow: async (payload) => {
       console.log("Credit balance low:", payload);
     },
+    onCreditOverageReset: async (payload) => {
+      console.log("Credit overage reset:", payload);
+    },
+    onCreditAutoTopUpSucceeded: async (payload) => {
+      console.log("Credit auto top up succeeded:", payload);
+    },
+    onCreditAutoTopUpFailed: async (payload) => {
+      console.log("Credit auto top up failed:", payload);
+    },
+    // Checkout session event handlers
+    onCheckoutSessionBlocked: async (payload) => {
+      console.log("Checkout session blocked:", payload);
+    },
+    onCheckoutSessionCreated: async (payload) => {
+      console.log("Checkout session created:", payload);
+    },
+    onCheckoutSessionUpdated: async (payload) => {
+      console.log("Checkout session updated:", payload);
+    },
+    onCheckoutSessionExpired: async (payload) => {
+      console.log("Checkout session expired:", payload);
+    },
+    // Customer event handlers
+    onCustomerCreated: async (payload) => {
+      console.log("Customer created:", payload);
+    },
+    onCustomerUpdated: async (payload) => {
+      console.log("Customer updated:", payload);
+    },
+    // Product event handlers
+    onProductCreated: async (payload) => {
+      console.log("Product created:", payload);
+    },
+    onProductUpdated: async (payload) => {
+      console.log("Product updated:", payload);
+    },
+    // Discount event handlers
+    onDiscountCreated: async (payload) => {
+      console.log("Discount created:", payload);
+    },
+    onDiscountUpdated: async (payload) => {
+      console.log("Discount updated:", payload);
+    },
+    onDiscountDeleted: async (payload) => {
+      console.log("Discount deleted:", payload);
+    },
+    // Entitlement grant event handlers
+    onEntitlementGrantCreated: async (payload) => {
+      console.log("Entitlement grant created:", payload);
+    },
+    onEntitlementGrantDelivered: async (payload) => {
+      console.log("Entitlement grant delivered:", payload);
+    },
+    onEntitlementGrantFailed: async (payload) => {
+      console.log("Entitlement grant failed:", payload);
+    },
+    onEntitlementGrantRevoked: async (payload) => {
+      console.log("Entitlement grant revoked:", payload);
+    },
+    // Payout event handlers
+    onPayoutCreated: async (payload) => {
+      console.log("Payout created:", payload);
+    },
+    onPayoutOnHold: async (payload) => {
+      console.log("Payout on hold:", payload);
+    },
+    onPayoutInProgress: async (payload) => {
+      console.log("Payout in progress:", payload);
+    },
+    onPayoutFailed: async (payload) => {
+      console.log("Payout failed:", payload);
+    },
+    onPayoutSuccess: async (payload) => {
+      console.log("Payout success:", payload);
+    },
   }),
 ],
 
@@ -587,6 +708,21 @@ Supported Webhook Event Handlers:
 - onSubscriptionFailed: Subscription failed
 - onSubscriptionExpired: Subscription expired
 - onSubscriptionUpdated: Subscription was updated
+- onSubscriptionPaused: Subscription was paused
+- onSubscriptionUnpaused: Subscription was unpaused
+- onSubscriptionUpdatePaymentMethod: Subscription payment method was updated
+- onSubscriptionPastDue: Subscription is past due
+- onSubscriptionPaymentMethodInactive: Subscription payment method became inactive
+- onSubscriptionUpcomingResume: Paused subscription resumes soon
+- onSubscriptionReactivated: Subscription was reactivated
+- onInvoiceFinalized: Invoice was finalized
+- onInvoiceSent: Invoice was sent
+- onInvoicePaid: Invoice was paid
+- onInvoicePaymentFailed: Invoice payment failed
+- onInvoicePastDue: Invoice is past due
+- onInvoiceReopened: Invoice was reopened
+- onInvoiceVoided: Invoice was voided
+- onInvoiceMarkedUncollectable: Invoice was marked uncollectable
 - onLicenseKeyCreated: License key was created
 - onAbandonedCheckoutDetected: Abandoned checkout was detected
 - onAbandonedCheckoutRecovered: Abandoned checkout was recovered
@@ -600,6 +736,29 @@ Supported Webhook Event Handlers:
 - onCreditOverageCharged: Credit overage was charged
 - onCreditManualAdjustment: Credit manual adjustment was made
 - onCreditBalanceLow: Credit balance is low
+- onCreditOverageReset: Credit overage was reset
+- onCreditAutoTopUpSucceeded: Credit auto top-up succeeded
+- onCreditAutoTopUpFailed: Credit auto top-up failed
+- onCheckoutSessionBlocked: Checkout session was blocked
+- onCheckoutSessionCreated: Checkout session was created
+- onCheckoutSessionUpdated: Checkout session was updated
+- onCheckoutSessionExpired: Checkout session expired
+- onCustomerCreated: Customer was created
+- onCustomerUpdated: Customer was updated
+- onProductCreated: Product was created
+- onProductUpdated: Product was updated
+- onDiscountCreated: Discount was created
+- onDiscountUpdated: Discount was updated
+- onDiscountDeleted: Discount was deleted
+- onEntitlementGrantCreated: Entitlement grant was created
+- onEntitlementGrantDelivered: Entitlement grant was delivered
+- onEntitlementGrantFailed: Entitlement grant failed
+- onEntitlementGrantRevoked: Entitlement grant was revoked
+- onPayoutCreated: Payout was created
+- onPayoutOnHold: Payout was put on hold
+- onPayoutInProgress: Payout is in progress
+- onPayoutFailed: Payout failed
+- onPayoutSuccess: Payout succeeded
 
 COMBINING SELECTED PLUGINS:
 
