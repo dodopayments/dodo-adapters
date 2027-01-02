@@ -2,9 +2,12 @@ import { z } from "zod/v3";
 import {
   AbandonedCheckoutSchema,
   CheckoutSessionBlockedSchema,
+  CheckoutSessionSchema,
   CreditAutoTopUpSchema,
   CreditBalanceLowSchema,
   CreditLedgerEntrySchema,
+  CustomerSchema,
+  DiscountSchema,
   DisputeSchema,
   DunningAttemptSchema,
   EntitlementGrantSchema,
@@ -12,6 +15,7 @@ import {
   LicenseKeySchema,
   PaymentSchema,
   PayoutSchema,
+  ProductSchema,
   RefundSchema,
   SubscriptionSchema,
 } from "./entities";
@@ -39,7 +43,7 @@ export type WebhookEventSchema<
  *
  * Each event constant below is annotated with `WebhookEventSchema<...,
  * typeof EntitySchema>` so the published declarations reference the entity
- * schemas instead of inlining them 57 times.
+ * schemas instead of inlining them once per event.
  */
 const webhookEvent = <TType extends string, TData extends z.ZodTypeAny>(
   type: TType,
@@ -184,6 +188,16 @@ export const SubscriptionPaymentMethodInactivePayloadSchema: WebhookEventSchema<
   typeof SubscriptionSchema
 > = webhookEvent("subscription.payment_method_inactive", SubscriptionSchema);
 
+export const SubscriptionUpcomingResumePayloadSchema: WebhookEventSchema<
+  "subscription.upcoming_resume",
+  typeof SubscriptionSchema
+> = webhookEvent("subscription.upcoming_resume", SubscriptionSchema);
+
+export const SubscriptionReactivatedPayloadSchema: WebhookEventSchema<
+  "subscription.reactivated",
+  typeof SubscriptionSchema
+> = webhookEvent("subscription.reactivated", SubscriptionSchema);
+
 export const InvoiceFinalizedPayloadSchema: WebhookEventSchema<
   "invoice.finalized",
   typeof InvoiceSchema
@@ -309,6 +323,56 @@ export const CheckoutSessionBlockedPayloadSchema: WebhookEventSchema<
   typeof CheckoutSessionBlockedSchema
 > = webhookEvent("checkout_session.blocked", CheckoutSessionBlockedSchema);
 
+export const CheckoutSessionCreatedPayloadSchema: WebhookEventSchema<
+  "checkout_session.created",
+  typeof CheckoutSessionSchema
+> = webhookEvent("checkout_session.created", CheckoutSessionSchema);
+
+export const CheckoutSessionUpdatedPayloadSchema: WebhookEventSchema<
+  "checkout_session.updated",
+  typeof CheckoutSessionSchema
+> = webhookEvent("checkout_session.updated", CheckoutSessionSchema);
+
+export const CheckoutSessionExpiredPayloadSchema: WebhookEventSchema<
+  "checkout_session.expired",
+  typeof CheckoutSessionSchema
+> = webhookEvent("checkout_session.expired", CheckoutSessionSchema);
+
+export const CustomerCreatedPayloadSchema: WebhookEventSchema<
+  "customer.created",
+  typeof CustomerSchema
+> = webhookEvent("customer.created", CustomerSchema);
+
+export const CustomerUpdatedPayloadSchema: WebhookEventSchema<
+  "customer.updated",
+  typeof CustomerSchema
+> = webhookEvent("customer.updated", CustomerSchema);
+
+export const ProductCreatedPayloadSchema: WebhookEventSchema<
+  "product.created",
+  typeof ProductSchema
+> = webhookEvent("product.created", ProductSchema);
+
+export const ProductUpdatedPayloadSchema: WebhookEventSchema<
+  "product.updated",
+  typeof ProductSchema
+> = webhookEvent("product.updated", ProductSchema);
+
+export const DiscountCreatedPayloadSchema: WebhookEventSchema<
+  "discount.created",
+  typeof DiscountSchema
+> = webhookEvent("discount.created", DiscountSchema);
+
+export const DiscountUpdatedPayloadSchema: WebhookEventSchema<
+  "discount.updated",
+  typeof DiscountSchema
+> = webhookEvent("discount.updated", DiscountSchema);
+
+export const DiscountDeletedPayloadSchema: WebhookEventSchema<
+  "discount.deleted",
+  typeof DiscountSchema
+> = webhookEvent("discount.deleted", DiscountSchema);
+
 export const EntitlementGrantCreatedPayloadSchema: WebhookEventSchema<
   "entitlement_grant.created",
   typeof EntitlementGrantSchema
@@ -386,6 +450,8 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "subscription.update_payment_method",
   "subscription.past_due",
   "subscription.payment_method_inactive",
+  "subscription.upcoming_resume",
+  "subscription.reactivated",
   "invoice.finalized",
   "invoice.sent",
   "invoice.paid",
@@ -411,6 +477,16 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "credit.auto_top_up.succeeded",
   "credit.auto_top_up.failed",
   "checkout_session.blocked",
+  "checkout_session.created",
+  "checkout_session.updated",
+  "checkout_session.expired",
+  "customer.created",
+  "customer.updated",
+  "product.created",
+  "product.updated",
+  "discount.created",
+  "discount.updated",
+  "discount.deleted",
   "entitlement_grant.created",
   "entitlement_grant.delivered",
   "entitlement_grant.failed",
@@ -473,6 +549,8 @@ const KnownWebhookPayloadSchema: z.ZodDiscriminatedUnion<
     typeof SubscriptionUpdatePaymentMethodPayloadSchema,
     typeof SubscriptionPastDuePayloadSchema,
     typeof SubscriptionPaymentMethodInactivePayloadSchema,
+    typeof SubscriptionUpcomingResumePayloadSchema,
+    typeof SubscriptionReactivatedPayloadSchema,
     typeof InvoiceFinalizedPayloadSchema,
     typeof InvoiceSentPayloadSchema,
     typeof InvoicePaidPayloadSchema,
@@ -498,6 +576,16 @@ const KnownWebhookPayloadSchema: z.ZodDiscriminatedUnion<
     typeof CreditAutoTopUpSucceededPayloadSchema,
     typeof CreditAutoTopUpFailedPayloadSchema,
     typeof CheckoutSessionBlockedPayloadSchema,
+    typeof CheckoutSessionCreatedPayloadSchema,
+    typeof CheckoutSessionUpdatedPayloadSchema,
+    typeof CheckoutSessionExpiredPayloadSchema,
+    typeof CustomerCreatedPayloadSchema,
+    typeof CustomerUpdatedPayloadSchema,
+    typeof ProductCreatedPayloadSchema,
+    typeof ProductUpdatedPayloadSchema,
+    typeof DiscountCreatedPayloadSchema,
+    typeof DiscountUpdatedPayloadSchema,
+    typeof DiscountDeletedPayloadSchema,
     typeof EntitlementGrantCreatedPayloadSchema,
     typeof EntitlementGrantDeliveredPayloadSchema,
     typeof EntitlementGrantFailedPayloadSchema,
@@ -535,6 +623,8 @@ const KnownWebhookPayloadSchema: z.ZodDiscriminatedUnion<
   SubscriptionUpdatePaymentMethodPayloadSchema,
   SubscriptionPastDuePayloadSchema,
   SubscriptionPaymentMethodInactivePayloadSchema,
+  SubscriptionUpcomingResumePayloadSchema,
+  SubscriptionReactivatedPayloadSchema,
   InvoiceFinalizedPayloadSchema,
   InvoiceSentPayloadSchema,
   InvoicePaidPayloadSchema,
@@ -560,6 +650,16 @@ const KnownWebhookPayloadSchema: z.ZodDiscriminatedUnion<
   CreditAutoTopUpSucceededPayloadSchema,
   CreditAutoTopUpFailedPayloadSchema,
   CheckoutSessionBlockedPayloadSchema,
+  CheckoutSessionCreatedPayloadSchema,
+  CheckoutSessionUpdatedPayloadSchema,
+  CheckoutSessionExpiredPayloadSchema,
+  CustomerCreatedPayloadSchema,
+  CustomerUpdatedPayloadSchema,
+  ProductCreatedPayloadSchema,
+  ProductUpdatedPayloadSchema,
+  DiscountCreatedPayloadSchema,
+  DiscountUpdatedPayloadSchema,
+  DiscountDeletedPayloadSchema,
   EntitlementGrantCreatedPayloadSchema,
   EntitlementGrantDeliveredPayloadSchema,
   EntitlementGrantFailedPayloadSchema,
@@ -717,6 +817,16 @@ export type WebhookEventHandlers<TContext = void> = {
     z.infer<typeof SubscriptionPaymentMethodInactivePayloadSchema>
   >;
 
+  onSubscriptionUpcomingResume?: HandlerWithContext<
+    TContext,
+    z.infer<typeof SubscriptionUpcomingResumePayloadSchema>
+  >;
+
+  onSubscriptionReactivated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof SubscriptionReactivatedPayloadSchema>
+  >;
+
   onInvoiceFinalized?: HandlerWithContext<
     TContext,
     z.infer<typeof InvoiceFinalizedPayloadSchema>
@@ -842,6 +952,56 @@ export type WebhookEventHandlers<TContext = void> = {
     z.infer<typeof CheckoutSessionBlockedPayloadSchema>
   >;
 
+  onCheckoutSessionCreated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CheckoutSessionCreatedPayloadSchema>
+  >;
+
+  onCheckoutSessionUpdated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CheckoutSessionUpdatedPayloadSchema>
+  >;
+
+  onCheckoutSessionExpired?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CheckoutSessionExpiredPayloadSchema>
+  >;
+
+  onCustomerCreated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CustomerCreatedPayloadSchema>
+  >;
+
+  onCustomerUpdated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof CustomerUpdatedPayloadSchema>
+  >;
+
+  onProductCreated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof ProductCreatedPayloadSchema>
+  >;
+
+  onProductUpdated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof ProductUpdatedPayloadSchema>
+  >;
+
+  onDiscountCreated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof DiscountCreatedPayloadSchema>
+  >;
+
+  onDiscountUpdated?: HandlerWithContext<
+    TContext,
+    z.infer<typeof DiscountUpdatedPayloadSchema>
+  >;
+
+  onDiscountDeleted?: HandlerWithContext<
+    TContext,
+    z.infer<typeof DiscountDeletedPayloadSchema>
+  >;
+
   onEntitlementGrantCreated?: HandlerWithContext<
     TContext,
     z.infer<typeof EntitlementGrantCreatedPayloadSchema>
@@ -920,6 +1080,8 @@ export const WEBHOOK_EVENT_HANDLER_NAMES = {
   "subscription.update_payment_method": "onSubscriptionUpdatePaymentMethod",
   "subscription.past_due": "onSubscriptionPastDue",
   "subscription.payment_method_inactive": "onSubscriptionPaymentMethodInactive",
+  "subscription.upcoming_resume": "onSubscriptionUpcomingResume",
+  "subscription.reactivated": "onSubscriptionReactivated",
   "invoice.finalized": "onInvoiceFinalized",
   "invoice.sent": "onInvoiceSent",
   "invoice.paid": "onInvoicePaid",
@@ -945,6 +1107,16 @@ export const WEBHOOK_EVENT_HANDLER_NAMES = {
   "credit.auto_top_up.succeeded": "onCreditAutoTopUpSucceeded",
   "credit.auto_top_up.failed": "onCreditAutoTopUpFailed",
   "checkout_session.blocked": "onCheckoutSessionBlocked",
+  "checkout_session.created": "onCheckoutSessionCreated",
+  "checkout_session.updated": "onCheckoutSessionUpdated",
+  "checkout_session.expired": "onCheckoutSessionExpired",
+  "customer.created": "onCustomerCreated",
+  "customer.updated": "onCustomerUpdated",
+  "product.created": "onProductCreated",
+  "product.updated": "onProductUpdated",
+  "discount.created": "onDiscountCreated",
+  "discount.updated": "onDiscountUpdated",
+  "discount.deleted": "onDiscountDeleted",
   "entitlement_grant.created": "onEntitlementGrantCreated",
   "entitlement_grant.delivered": "onEntitlementGrantDelivered",
   "entitlement_grant.failed": "onEntitlementGrantFailed",

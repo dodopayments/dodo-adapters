@@ -23,9 +23,12 @@ import {
   WEBHOOK_EVENT_HANDLER_NAMES,
   type AbandonedCheckoutSchema,
   type CheckoutSessionBlockedSchema,
+  type CheckoutSessionSchema,
   type CreditAutoTopUpSchema,
   type CreditBalanceLowSchema,
   type CreditLedgerEntrySchema,
+  type CustomerSchema,
+  type DiscountSchema,
   type DisputeSchema,
   type DunningAttemptSchema,
   type EntitlementGrantSchema,
@@ -34,6 +37,7 @@ import {
   type LicenseKeySchema,
   type PaymentSchema,
   type PayoutSchema,
+  type ProductSchema,
   type RefundSchema,
   type SubscriptionSchema,
   type WebhookEventHandlers,
@@ -105,6 +109,13 @@ export type EntitiesParse = Expect<
         typeof CheckoutSessionBlockedSchema
       >,
       ParsesAs<
+        DodoPayments.WebhookPayload.CheckoutSession,
+        typeof CheckoutSessionSchema
+      >,
+      ParsesAs<DodoPayments.WebhookPayload.Customer, typeof CustomerSchema>,
+      ParsesAs<DodoPayments.WebhookPayload.Product, typeof ProductSchema>,
+      ParsesAs<DodoPayments.WebhookPayload.Discount, typeof DiscountSchema>,
+      ParsesAs<
         DodoPayments.WebhookPayload.AbandonedCheckout,
         typeof AbandonedCheckoutSchema
       >,
@@ -119,6 +130,10 @@ export type EntitiesParse = Expect<
       ParsesAs<DodoPayments.WebhookPayload.Invoice, typeof InvoiceSchema>,
     ],
     [
+      true,
+      true,
+      true,
+      true,
       true,
       true,
       true,
@@ -150,6 +165,10 @@ export type EveryEntityCovered = Expect<
     | "CreditLedgerEntry"
     | "CreditAutoTopUp"
     | "CheckoutSessionBlocked"
+    | "CheckoutSession"
+    | "Customer"
+    | "Product"
+    | "Discount"
     | "CreditBalanceLow"
     | "AbandonedCheckout"
     | "DunningAttempt"
