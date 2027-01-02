@@ -304,6 +304,36 @@ Supported Webhook Event Handlers:
 
     onSubscriptionUpdated?: (payload: WebhookPayload) => Promise<void>
 
+    onSubscriptionPaused?: (payload: WebhookPayload) => Promise<void>
+
+    onSubscriptionUnpaused?: (payload: WebhookPayload) => Promise<void>
+
+    onSubscriptionUpdatePaymentMethod?: (payload: WebhookPayload) => Promise<void>
+
+    onSubscriptionPastDue?: (payload: WebhookPayload) => Promise<void>
+
+    onSubscriptionPaymentMethodInactive?: (payload: WebhookPayload) => Promise<void>
+
+    onSubscriptionUpcomingResume?: (payload: WebhookPayload) => Promise<void>
+
+    onSubscriptionReactivated?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoiceFinalized?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoiceSent?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoicePaid?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoicePaymentFailed?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoicePastDue?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoiceReopened?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoiceVoided?: (payload: WebhookPayload) => Promise<void>
+
+    onInvoiceMarkedUncollectable?: (payload: WebhookPayload) => Promise<void>
+
     onLicenseKeyCreated?: (payload: WebhookPayload) => Promise<void>
 
     onAbandonedCheckoutDetected?: (payload: WebhookPayload) => Promise<void>
@@ -329,6 +359,52 @@ Supported Webhook Event Handlers:
     onCreditManualAdjustment?: (payload: WebhookPayload) => Promise<void>
 
     onCreditBalanceLow?: (payload: WebhookPayload) => Promise<void>
+
+    onCreditOverageReset?: (payload: WebhookPayload) => Promise<void>
+
+    onCreditAutoTopUpSucceeded?: (payload: WebhookPayload) => Promise<void>
+
+    onCreditAutoTopUpFailed?: (payload: WebhookPayload) => Promise<void>
+
+    onCheckoutSessionBlocked?: (payload: WebhookPayload) => Promise<void>
+
+    onCheckoutSessionCreated?: (payload: WebhookPayload) => Promise<void>
+
+    onCheckoutSessionUpdated?: (payload: WebhookPayload) => Promise<void>
+
+    onCheckoutSessionExpired?: (payload: WebhookPayload) => Promise<void>
+
+    onCustomerCreated?: (payload: WebhookPayload) => Promise<void>
+
+    onCustomerUpdated?: (payload: WebhookPayload) => Promise<void>
+
+    onProductCreated?: (payload: WebhookPayload) => Promise<void>
+
+    onProductUpdated?: (payload: WebhookPayload) => Promise<void>
+
+    onDiscountCreated?: (payload: WebhookPayload) => Promise<void>
+
+    onDiscountUpdated?: (payload: WebhookPayload) => Promise<void>
+
+    onDiscountDeleted?: (payload: WebhookPayload) => Promise<void>
+
+    onEntitlementGrantCreated?: (payload: WebhookPayload) => Promise<void>
+
+    onEntitlementGrantDelivered?: (payload: WebhookPayload) => Promise<void>
+
+    onEntitlementGrantFailed?: (payload: WebhookPayload) => Promise<void>
+
+    onEntitlementGrantRevoked?: (payload: WebhookPayload) => Promise<void>
+
+    onPayoutCreated?: (payload: WebhookPayload) => Promise<void>
+
+    onPayoutOnHold?: (payload: WebhookPayload) => Promise<void>
+
+    onPayoutInProgress?: (payload: WebhookPayload) => Promise<void>
+
+    onPayoutFailed?: (payload: WebhookPayload) => Promise<void>
+
+    onPayoutSuccess?: (payload: WebhookPayload) => Promise<void>
 
     Environment Variable Setup:
 

@@ -271,7 +271,9 @@ You may pass in any of the following handlers:
 
     onDisputeOpened, onDisputeExpired, onDisputeAccepted, onDisputeCancelled, onDisputeChallenged, onDisputeWon, onDisputeLost
 
-    onSubscriptionActive, onSubscriptionOnHold, onSubscriptionRenewed, onSubscriptionPlanChanged, onSubscriptionCancelled, onSubscriptionFailed, onSubscriptionExpired, onSubscriptionUpdated
+    onSubscriptionActive, onSubscriptionOnHold, onSubscriptionRenewed, onSubscriptionPlanChanged, onSubscriptionCancelled, onSubscriptionFailed, onSubscriptionExpired, onSubscriptionUpdated, onSubscriptionPaused, onSubscriptionUnpaused, onSubscriptionUpdatePaymentMethod, onSubscriptionPastDue, onSubscriptionPaymentMethodInactive, onSubscriptionUpcomingResume, onSubscriptionReactivated
+
+    onInvoiceFinalized, onInvoiceSent, onInvoicePaid, onInvoicePaymentFailed, onInvoicePastDue, onInvoiceReopened, onInvoiceVoided, onInvoiceMarkedUncollectable
 
     onLicenseKeyCreated
 
@@ -279,7 +281,19 @@ You may pass in any of the following handlers:
 
     onDunningStarted, onDunningRecovered
 
-    onCreditAdded, onCreditDeducted, onCreditExpired, onCreditRolledOver, onCreditRolloverForfeited, onCreditOverageCharged, onCreditManualAdjustment, onCreditBalanceLow
+    onCreditAdded, onCreditDeducted, onCreditExpired, onCreditRolledOver, onCreditRolloverForfeited, onCreditOverageCharged, onCreditManualAdjustment, onCreditBalanceLow, onCreditOverageReset, onCreditAutoTopUpSucceeded, onCreditAutoTopUpFailed
+
+    onCheckoutSessionBlocked, onCheckoutSessionCreated, onCheckoutSessionUpdated, onCheckoutSessionExpired
+
+    onCustomerCreated, onCustomerUpdated
+
+    onProductCreated, onProductUpdated
+
+    onDiscountCreated, onDiscountUpdated, onDiscountDeleted
+
+    onEntitlementGrantCreated, onEntitlementGrantDelivered, onEntitlementGrantFailed, onEntitlementGrantRevoked
+
+    onPayoutCreated, onPayoutOnHold, onPayoutInProgress, onPayoutFailed, onPayoutSuccess
 
 Environment Variable Setup:
 

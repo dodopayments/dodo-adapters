@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Declares `dodopayments` and `@nuxt/kit`, which the module imports, as dependencies. Before, they were found only when the package manager hoisted them. In strict installs (for example pnpm with `hoist: false`) the module did not load, and in an app with its own older `dodopayments`, `customerPortalHandler` used that version.
+- Requires `@dodopayments/core` `^1.2.0`: typed handlers for the `checkout_session.*`, `customer.*`, `product.*`, `discount.*`, `subscription.upcoming_resume`, `subscription.reactivated` and `credit.auto_top_up.*` webhook events, and the new checkout session options.
+- The README lists every webhook event handler.
+
 ## 0.4.0
 
 ### Added

@@ -506,11 +506,18 @@ Supported Webhook Event Handlers:
 - onPaymentSucceeded, onPaymentFailed, onPaymentProcessing, onPaymentCancelled
 - onRefundSucceeded, onRefundFailed
 - onDisputeOpened, onDisputeExpired, onDisputeAccepted, onDisputeCancelled, onDisputeChallenged, onDisputeWon, onDisputeLost
-- onSubscriptionActive, onSubscriptionOnHold, onSubscriptionRenewed, onSubscriptionPlanChanged, onSubscriptionCancelled, onSubscriptionFailed, onSubscriptionExpired, onSubscriptionUpdated
+- onSubscriptionActive, onSubscriptionOnHold, onSubscriptionRenewed, onSubscriptionPlanChanged, onSubscriptionCancelled, onSubscriptionFailed, onSubscriptionExpired, onSubscriptionUpdated, onSubscriptionPaused, onSubscriptionUnpaused, onSubscriptionUpdatePaymentMethod, onSubscriptionPastDue, onSubscriptionPaymentMethodInactive, onSubscriptionUpcomingResume, onSubscriptionReactivated
+- onInvoiceFinalized, onInvoiceSent, onInvoicePaid, onInvoicePaymentFailed, onInvoicePastDue, onInvoiceReopened, onInvoiceVoided, onInvoiceMarkedUncollectable
 - onLicenseKeyCreated
 - onAbandonedCheckoutDetected, onAbandonedCheckoutRecovered
 - onDunningStarted, onDunningRecovered
-- onCreditAdded, onCreditDeducted, onCreditExpired, onCreditRolledOver, onCreditRolloverForfeited, onCreditOverageCharged, onCreditManualAdjustment, onCreditBalanceLow
+- onCreditAdded, onCreditDeducted, onCreditExpired, onCreditRolledOver, onCreditRolloverForfeited, onCreditOverageCharged, onCreditManualAdjustment, onCreditBalanceLow, onCreditOverageReset, onCreditAutoTopUpSucceeded, onCreditAutoTopUpFailed
+- onCheckoutSessionBlocked, onCheckoutSessionCreated, onCheckoutSessionUpdated, onCheckoutSessionExpired
+- onCustomerCreated, onCustomerUpdated
+- onProductCreated, onProductUpdated
+- onDiscountCreated, onDiscountUpdated, onDiscountDeleted
+- onEntitlementGrantCreated, onEntitlementGrantDelivered, onEntitlementGrantFailed, onEntitlementGrantRevoked
+- onPayoutCreated, onPayoutOnHold, onPayoutInProgress, onPayoutFailed, onPayoutSuccess
 
 Note: Make sure to define the corresponding database mutations in your Convex backend for each webhook event you want to handle. For example, create a `createPayment` mutation to record successful payments or a `createSubscription` mutation to manage subscription state.
 
