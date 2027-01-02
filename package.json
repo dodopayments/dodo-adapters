@@ -18,9 +18,9 @@
     "rollup-plugin-dts": "^6.5.1",
     "tslib": "^2.9.1",
     "tsup": "^8.5.0",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.18",
     "typescript": "^5.0.0",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "packageManager": "npm@10.5.0",
   "scripts": {

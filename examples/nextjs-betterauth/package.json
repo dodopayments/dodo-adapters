@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@dodopayments/better-auth": "*",
-    "better-auth": "^1.7.31",
+    "better-auth": "^1.7.32",
     "better-sqlite3": "^12.2.0",
     "dodopayments": "^2.74.0",
     "next": "^16.5.1",
@@ -29,7 +29,7 @@
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.5.1",
     "prettier": "^3.10.3",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^5.0.0"
   }
 }
